@@ -3,6 +3,16 @@
 Regra: só número medido. Número de teste de carga **sempre** dito como teste de carga.
 Os números estão em `README.md` (o antes, em Python) e em `jvm/resultados_carga.csv` (a JVM).
 
+## Contexto: a pergunta que motivou a troca
+"Eu nunca entendi por que os bancos usam Java." Então refiz o meu pipeline em Kotlin, Java e Kafka e medi.
+- **Legado, em parte:** os bancos se informatizaram com COBOL; o Java (1995) virou o padrão das grandes empresas e reescrever é caro.
+- **Mas não só:** bancos novos (C6, com Kotlin) também escolhem a JVM. Os motivos técnicos:
+  1. **Tipagem estática:** o compilador confere os tipos antes de rodar (a comanda conferida no caixa antes de ir para a cozinha). No Python, o erro aparece só na hora que roda.
+  2. **Concorrência:** a JVM roda tarefas em paralelo de verdade; o Python tradicional tem o GIL (Global Interpreter Lock), uma trava que deixa uma tarefa usar o processador por vez.
+  3. **Ecossistema e suporte longo:** Spring pronto (segurança, transações, Kafka), versões com suporte de anos, muita gente no mercado.
+- **Python no banco:** dados, machine learning e automação. A JVM fica com o caminho do dinheiro. É a divisão do JobQuery: Python na análise, JVM no núcleo.
+- **Cuidado:** o ganho de 4x não é "Java 4x mais rápido que Python". Veio da arquitetura toda (fila, 3 consumidores em paralelo, Postgres). A JVM ajuda no paralelismo; a decisão principal foi desacoplar.
+
 ## Pitch de 30 segundos
 
 > Sou backend. Meu projeto principal é o JobQuery, um pipeline que coleta vagas de emprego.
