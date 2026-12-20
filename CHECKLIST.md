@@ -52,7 +52,7 @@ Legenda: % = quanto aparece nas vagas de banco · 🎓 = bloco da prova CLF-C02 
 - [x] **13. Kafka de verdade** **(feito em 20/12: tópico `vagas.eventos` com 3 partições; replay de 1,21 milhão de eventos com 0 linhas novas; falta o consumidor de alertas)** (promovido em 20/12, está na headline): cada vaga nova vira evento; consumidores de alerta e de análise; reprocessar o bronze relendo o histórico (o SQS apaga a mensagem, o Kafka guarda). Comparar com o SQS no README.
 
 ## Já feito (19 e 20/12)
-- [x] **Teste de carga sintético (20/12, `jvm/resultados_carga.csv`):** 1 milhão de eventos em 53 s com a JVM, contra 197 s no Python + SQLite (−73% de tempo, 21.081 × 5.074 eventos/s), 0 duplicados gravados nos dois. Em 10 mil eventos, empate.
+- [x] **Teste de carga sintético (20/12, `jvm/resultados_carga.csv`):** 1 milhão de eventos em 53 s com a JVM, contra 197 s no Python + SQLite (−73% de tempo, 21.081 × 5.074 eventos/s), 0 duplicados gravados nos dois. Em 10 mil eventos, empate. **5 milhões:** 484 s × 778 s (−38%). **10 milhões:** 1.289 s × 1.610 s (−20%), 0 duplicados gravados (1 milhão de duplicados enviados de propósito). A vantagem encolhe com a escala: o gargalo é o Postgres.
 - [x] **Testes:** 12 pytest + 17 unitários na JVM (7 Kotlin + 10 Java, 5 deles de segurança) + 1 de integração com o Postgres = 30
 - [x] Pitch ensaiável e tópicos do LinkedIn em `PITCH.md`
 - [x] Idempotência por chave natural (ID da vaga, link) e upsert

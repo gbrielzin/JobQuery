@@ -33,12 +33,20 @@ Todos são **teste de carga sintético**: ids falsos em cima das vagas reais, co
 | 100 mil eventos | Kotlin + Kafka + Java + Postgres | 11,3 s | 19.077 eventos/s | 0 |
 | **1 milhão de eventos** | Python + SQLite (antes) | **197,1 s** | 5.074 eventos/s | 0 |
 | **1 milhão de eventos** | Kotlin + Kafka + Java + Postgres | **53,0 s** | **21.081 eventos/s** | **0** |
+| 1 milhão de eventos (com `.wslconfig`, 20/12 07h) | Kotlin + Kafka + Java + Postgres | 44,3 s | 26.436 eventos/s | 0 |
+| **5 milhões de eventos** | Python + SQLite (antes) | **778,2 s** | 6.425 eventos/s | 0 |
+| **5 milhões de eventos** | Kotlin + Kafka + Java + Postgres | **484,0 s (−38%)** | 10.515 eventos/s | **0** |
+| **10 milhões de eventos** | Python + SQLite (antes) | **1.610,2 s** | 6.210 eventos/s | 0 |
+| **10 milhões de eventos** | Kotlin + Kafka + Java + Postgres | **1.288,8 s (−20%)** | 7.819 eventos/s | **0** |
 | **Replay de 1,21 milhão** (reler o histórico inteiro do Kafka) | JVM | 31,9 s | 37.919 eventos/s | **0 linhas novas** |
 
 **Como ler, sem enganar ninguém:**
 - Em 1 milhão de eventos, a JVM levou **−73% de tempo** e teve **4,2 vezes mais vazão**. O tempo total da JVM inclui subir o Java e produzir os eventos. A vazão é medida no consumidor.
 - Os dois lados têm **0 duplicados gravados**. A troca **não** trouxe a idempotência, que já existia no Python. O que ela trouxe foi paralelismo, desacoplamento e replay.
 - **Em 10 mil eventos as duas stacks empatam** (6.654 × 7.267 eventos/s). Só com volume grande a JVM se paga.
+- **A vantagem da JVM encolhe com a escala:** −73% em 1 milhão, −38% em 5 milhões, −20% em 10 milhões. O Python + SQLite fica estável (~6 mil eventos/s, grava num arquivo local, sem rede). A JVM cai de 26 mil para 7,8 mil eventos/s porque **o gargalo é o Postgres**: o upsert fica mais caro conforme a tabela e o índice crescem (9 milhões de linhas). O Kafka não é o gargalo. Próximo passo medido: particionar a prata ou gravar em lote maior, e mais consumidores.
+- **Cuidado com o 1 milhão:** o Python de 1 milhão (197 s, 5.074 eventos/s) foi medido com pouca RAM livre; com mais RAM, o Python fez ~6,2–6,4 mil eventos/s em 5 e 10 milhões. A comparação mais justa é a de 5 e 10 milhões, nas mesmas condições.
+- **Zero duplicados gravados em todas as escalas** (até 1.000.146 duplicados enviados de propósito no teste de 10 milhões).
 - A **latência** no teste de 1 milhão (p50 de 15,7 s, p95 de 26,7 s) é **fila**: o produtor gera mais rápido do que o consumidor grava. Em 10 mil eventos, o p50 é de 0,5 s. Para baixar, o caminho é mais partições e mais consumidores.
 - **Dados reais:**
   - o `seed` levou as 1.308 vagas para a prata, e a segunda rodada publicou 0;
@@ -126,7 +134,19 @@ Detalhes: `resultados_carga.csv`, linhas "memória: antes/depois dos ajustes".
 - Opcional, **não é o padrão**: JVM do processador com `-XX:+UseSerialGC -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=64m -Xss512k`. O gerador aceita a variável `JOBQUERY_GERADOR_OPTS`.
 - O gerador de carga **já era em fluxo** (a vaga k é recriada quando precisa, não fica uma lista de 1 milhão na memória), então não havia ganho ali.
 
-### Plano para 5 e 10 milhões (não rodado)
+### Efeito do `.wslconfig` (medido em 20/12, 07h)
+Arquivo `C:\Users\WIN\.wslconfig` com `memory=8GB`, `swap=8GB`, `autoMemoryReclaim=dropCache` (autorizado pelo Gabriel).
+
+| | Antes (04h–05h) | Depois (07h–08h) |
+|---|---|---|
+| RAM livre mínima no teste de 1 milhão (JVM) | 0,25–0,4 GB | **2,28 GB** |
+| RAM livre mínima no teste de 10 milhões (JVM) | não rodou | **3,72 GB** |
+| VM do Docker parada (só Kafka + Postgres no ar) | — | 2,6 GB |
+| Vazão em 1 milhão | 19.658–21.081 eventos/s | 26.436 eventos/s |
+
+**Leitura honesta:** mudaram duas coisas juntas. Além do `.wslconfig`, foram fechados Roblox, Discord e ChatGPT (~1,2 GB). Então não dá para atribuir os ~2 GB a mais só ao `.wslconfig`. Também foram apagadas as linhas sintéticas antigas do Postgres (796 MB → 11 MB) antes de cada escala. A trava de memória (`carga.py` para o teste abaixo de 300 MB livres) **não disparou** em nenhuma rodada.
+
+### Plano para 5 e 10 milhões (rodado em 20/12; ver Números)
 1. **Limitar a VM do Docker** (o ajuste que mais pesa). Criar `C:\Users\<você>\.wslconfig` com:
    ```ini
    [wsl2]
