@@ -19,18 +19,18 @@ Legenda: % = quanto aparece nas vagas de banco · 🎓 = bloco da prova CLF-C02 
 ## P1. Núcleo AWS (a prova + os 4 itens mais pedidos)
 - [x] **1. Testes automatizados** (72%): pytest para a idempotência, o status e o parser. **Feito em 20/12: 0 → 12 testes, todos passando em 0,4 s.**
   Frase: *"Escrever testes automatizados (unitários e de integração), garantindo a qualidade e a confiabilidade."*
-- [ ] **2. Bronze no Amazon S3** (75% AWS): cada varredura grava o JSON cru no S3, separado por estado e dia (🎓 S3 × EBS × EFS).
+- [~] **2. Bronze no Amazon S3** (75% AWS): cada varredura grava o JSON cru no S3, separado por estado e dia (🎓 S3 × EBS × EFS). **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Construir data lake em camadas (bronze/prata/ouro) no Amazon S3."*
-- [ ] **3. Coletor serverless:** AWS Lambda agendada pelo Amazon EventBridge (🎓 Lambda, serverless). O limite de 15 min da Lambda obriga a quebrar o trabalho em partes, e isso leva ao item 4.
+- [~] **3. Coletor serverless:** AWS Lambda agendada pelo Amazon EventBridge (🎓 Lambda, serverless). O limite de 15 min da Lambda obriga a quebrar o trabalho em partes, e isso leva ao item 4. **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Desenvolver aplicações serverless orientadas a eventos na AWS."*
-- [ ] **4. Fila Amazon SQS** (74% mensageria): a fila da bola de neve vira SQS, com vários consumidores em paralelo e uma fila para as mensagens que falharam (DLQ) (🎓 SQS × SNS).
+- [~] **4. Fila Amazon SQS** (74% mensageria): a fila da bola de neve vira SQS, com vários consumidores em paralelo e uma fila para as mensagens que falharam (DLQ) (🎓 SQS × SNS). **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Utilizar mensageria para desacoplar componentes e construir soluções resilientes, pensadas para falhas."*
   Antes × depois: tempo da varredura de um estado, em sequência × em paralelo.
-- [ ] **5. Observabilidade no Amazon CloudWatch** (69%): métricas de pedidos, erros e vagas novas, logs e um alarme que manda e-mail pelo SNS (🎓 CloudWatch × CloudTrail, SNS).
+- [~] **5. Observabilidade no Amazon CloudWatch** (69%): métricas de pedidos, erros e vagas novas, logs e um alarme que manda e-mail pelo SNS (🎓 CloudWatch × CloudTrail, SNS). **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Garantir a observabilidade e realizar o monitoramento dos sistemas em produção."*
-- [ ] **6. IAM com menor privilégio:** uma role para a Lambda que só lê e grava o que precisa (🎓 domínio 2).
+- [~] **6. IAM com menor privilégio:** uma role para a Lambda que só lê e grava o que precisa (🎓 domínio 2). **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Aplicar boas práticas de segurança (princípio do menor privilégio)."*
-- [ ] **7. Infraestrutura como código** com AWS SAM/CloudFormation: a infraestrutura inteira sobe com um comando (🎓 CloudFormation).
+- [~] **7. Infraestrutura como código** com AWS SAM/CloudFormation: a infraestrutura inteira sobe com um comando (🎓 CloudFormation). **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Provisionar infraestrutura como código, de forma reprodutível."*
 
 ## P2. Dados e API
