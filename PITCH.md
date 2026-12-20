@@ -50,6 +50,52 @@ Os números estão em `README.md` (o antes, em Python) e em `jvm/resultados_carg
 - Em 10 mil eventos, as duas versões empatam. A troca só se paga com volume.
 - A latência subiu no teste grande porque o produtor era mais rápido que o consumidor: virou fila. O próximo passo é mais partições e mais consumidores, e depois levar para a AWS.
 
+## Mapa de impacto: onde cada fato vai
+Regra: um fato sozinho não impressiona; **fato + decisão + lição** cria o efeito halo (quem ouve conclui que você também é organizado, honesto e curioso, e não só técnico).
+
+| Fato | Headline | Sobre | Experiência (LinkedIn) | README (GitHub) | Entrevista |
+|---|---|---|---|---|---|
+| Java, Kotlin, Spring Boot, Kafka + AWS Certified | ✅ só os nomes | | | | |
+| Tese: "pipelines que não duplicam, não caem e custam pouco" | | ✅ | | ✅ topo | ✅ abertura |
+| "Eu nunca entendi por que banco usa Java, então refiz e medi" | | ✅ (1 frase) | | | ✅ gancho |
+| −71% de tempo e −53% de pedidos na coleta | | ✅ | ✅ | ✅ | ✅ |
+| −90% de duplicados (13.174 → 1.264) com idempotência | | | ✅ | ✅ | ✅ |
+| 1 milhão de eventos: 197 s → 53 s (−73%), 0 duplicados (teste de carga) | | ✅ | ✅ | ✅ | ✅ |
+| Replay de 1,2 milhão de eventos, 0 linhas novas | | | ✅ | ✅ | ✅ |
+| 34 testes, CI verde, JWT | | | ✅ (1 linha) | ✅ selo do CI | se perguntarem |
+| Empate em 10 mil eventos ("Kafka só compensa em volume") | | | | ✅ | ✅ história |
+| "O 4x não é Java, é arquitetura" | | | | ✅ | ✅ história |
+| Bug do Kafka perdendo o histórico | | | | ✅ notas | ✅ história |
+| Postgres −43% de memória, mas a RAM livre não mudou | | | | ✅ notas | ✅ história |
+| Latência p50 de 15,7 s, detalhes de heap, comandos | | | | ✅ só técnico | se perguntarem |
+
+## Banco de histórias (formato: situação → o que fiz → resultado → lição)
+Cada história mostra uma qualidade além da técnica. Ensaiar em voz alta, 45 s cada.
+
+1. **"Medi antes de otimizar" (memória)**
+   - Situação: o notebook ficava sem memória no teste de 1 milhão.
+   - O que fiz: medi cada peça e ajustei Postgres (−43%) e Kafka (−13%).
+   - Resultado: a memória livre do Windows **não mudou**. O gargalo real era a máquina virtual do Docker, que sozinha tirava 3,5 GB.
+   - Lição: otimizar a peça errada não resolve; primeiro achar o gargalo. **Qualidade que transparece: método.**
+2. **"O bug que eu achei medindo" (Kafka)**
+   - Situação: vendia o replay do Kafka como vantagem.
+   - O que fiz: ao medir o disco, vi que o volume do Kafka tinha 0 bytes; ele gravava numa pasta temporária.
+   - Resultado: corrigido; o histórico agora sobrevive à recriação do contêiner.
+   - Lição: a vantagem que você vende precisa ser testada. **Qualidade: rigor.**
+3. **"O 4x não é Java" (honestidade)**
+   - Situação: Kotlin + Kafka + Java + Postgres foi 4x mais rápido que Python + SQLite.
+   - O que fiz: separei as causas: mudou a arquitetura (fila, 3 consumidores, Postgres), não só a linguagem.
+   - Lição: não vender número que eu não consigo defender. **Qualidade: honestidade técnica.**
+4. **"Kafka não é sempre melhor" (julgamento)**
+   - Situação: com 10 mil eventos deu empate (7.267 × 6.654 eventos/s).
+   - Lição: ferramenta tem custo; Kafka compensa em volume. Para um app pequeno, eu não usaria. **Qualidade: saber quando não usar.**
+5. **"Por que banco usa Java" (curiosidade)**
+   - Situação: eu não entendia a escolha dos bancos.
+   - O que fiz: refiz o projeto na stack deles e medi (ver Contexto acima).
+   - **Qualidade: curiosidade que vira ação.**
+
+**Regra de manutenção:** todo bug, decisão ou medição nova entra aqui como história e no README como nota técnica. Número solto sem lição não entra no LinkedIn.
+
 ## Cada ferramenta: as 4 respostas
 
 ### Kotlin

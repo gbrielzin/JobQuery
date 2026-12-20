@@ -1,4 +1,4 @@
-# job-search-pipeline
+# JobQuery
 
 O funil da minha busca de emprego, com número em cada etapa: **achar vagas → entender o mercado → acompanhar os processos**.
 
