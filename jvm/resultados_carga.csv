@@ -1,0 +1,9 @@
+data,rotulo,escala,stack,eventos_s,p50_ms,p95_ms,tempo_total_s,duplicados_entrada,linhas_unicas_esperadas,linhas_gravadas,duplicados_gravados,ram_livre_gb
+2026-12-20T04:01:38,teste de carga sintético,10000,Python+SQLite (antes),6654,,,1.5,1013,8987,8987,0,0.9
+2026-12-20T04:01:54,teste de carga sintético,100000,Python+SQLite (antes),6294,,,15.9,10103,89897,89897,0,0.8
+2026-12-20T04:02:05,teste de carga sintético,10000,Kotlin+Kafka+Java+Postgres,7267,527,801,7.2,1016,8984,8984,0,0.8
+2026-12-20T04:02:17,teste de carga sintético,100000,Kotlin+Kafka+Java+Postgres,19077,1708,2044,11.3,10126,89874,89874,0,0.6
+2026-12-20T04:03:06,teste de carga sintético,100000,Kotlin+Kafka+Java+Postgres,20568,1492,2069,11.9,10126,89874,89874,0,0.8
+2026-12-20T04:04:03,teste de carga sintético,1000000,Kotlin+Kafka+Java+Postgres,21081,15721,26747,53.0,100229,899771,899771,0,0.1
+2026-12-20T04:07:31,teste de carga sintético,1000000,Python+SQLite (antes),5074,,,197.1,99768,900232,900232,0,0.2
+2026-12-20T04:12:00,replay do histórico (teste de carga sintético),1211308,Kotlin+Kafka+Java+Postgres (replay),37919,,,31.9,1211308,0,0,0,

@@ -1,7 +1,7 @@
 server.port: 8081
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5433/jobquery?reWriteBatchedInserts=true
+    url: jdbc:postgresql://localhost:5433/jobquery
     username: jobquery
     password: ${JOBQUERY_PG_PASSWORD:jobquery_local}
   kafka:

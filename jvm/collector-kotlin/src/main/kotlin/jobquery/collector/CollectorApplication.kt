@@ -111,7 +111,7 @@ class Runner(
             val url = "https://portal.gupy.io/job-search/term=${enc(termo)}&state=${enc(estado)}&page=$pagina"
             pedidos++
             try {
-                val resp = http.send(HttpRequest.newBuilder(URI(url)).header("User-Agent", "Mozilla/5.0 (JobQuery estudo)")
+                val resp = http.send(HttpRequest.newBuilder(URI(url)).header("User-Agent", "Mozilla/5.0").header("Accept-Language", "pt-BR")
                     .timeout(Duration.ofSeconds(30)).build(), HttpResponse.BodyHandlers.ofString())
                 if (resp.statusCode() != 200) error("HTTP ${resp.statusCode()}")
                 val p = NextDataParser.parse(resp.body(), mapper)
@@ -136,23 +136,25 @@ class Runner(
         }
         val idBase = 9_000_000_000_000L + (System.currentTimeMillis() / 1000 % 100_000) * 10_000_000L
         val rnd = Random(42)
-        val emitidas = ArrayList<VagaBruta>()
+        var unicos = 0 // não guarda as vagas em memória: a vaga k é sempre recriada igual (mesmo id, mesmo hash)
+        fun sintetica(k: Int): VagaBruta {
+            val molde = base[k % base.size]
+            val id = idBase + k
+            return VagaBruta(id, molde.payload.deepCopy().put("id", id), molde.hash)
+        }
         var dup = 0
         val t0 = System.nanoTime()
         for (i in 0 until eventosCarga) {
-            val v = if (emitidas.isNotEmpty() && rnd.nextDouble() < fracaoDuplicados) {
-                dup++; emitidas[rnd.nextInt(emitidas.size)]
+            val v = if (unicos > 0 && rnd.nextDouble() < fracaoDuplicados) {
+                dup++; sintetica(rnd.nextInt(unicos))
             } else {
-                val molde = base[emitidas.size % base.size]
-                val id = idBase + emitidas.size
-                val p = molde.payload.deepCopy().put("id", id)
-                VagaBruta(id, p, molde.hash).also { emitidas += it }
+                sintetica(unicos++)
             }
             ingestao.publica(v, sintetica = true)
         }
         ingestao.flush()
         val ms = (System.nanoTime() - t0) / 1_000_000
-        println("CARGA eventos=$eventosCarga unicos=${emitidas.size} duplicados_enviados=$dup produzir_ms=$ms id_base=$idBase")
+        println("CARGA eventos=$eventosCarga unicos=$unicos duplicados_enviados=$dup produzir_ms=$ms id_base=$idBase")
     }
 
     private fun enc(s: String) = URLEncoder.encode(s, Charsets.UTF_8).replace("+", "%20")

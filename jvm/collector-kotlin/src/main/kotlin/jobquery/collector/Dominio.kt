@@ -33,7 +33,7 @@ object BronzeDiff {
 
 /** Lê o JSON escondido na página do portal (__NEXT_DATA__) e devolve a lista de vagas. */
 object NextDataParser {
-    private val regex = Regex("""<script id="__NEXT_DATA__" type="application/json">(.*?)</script>""", RegexOption.DOT_MATCHES_ALL)
+    private val regex = Regex("""<script id="__NEXT_DATA__"[^>]*>(.*?)</script>""", RegexOption.DOT_MATCHES_ALL)
 
     data class Pagina(val vagas: List<ObjectNode>, val total: Int)
 

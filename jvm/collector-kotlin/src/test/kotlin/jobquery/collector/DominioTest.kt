@@ -36,7 +36,7 @@ class DominioTest {
         assertNotEquals(Hashing.sha256("a"), Hashing.sha256("b"))
 
     @Test fun `le as vagas do __NEXT_DATA__`() {
-        val html = """<html><script id="__NEXT_DATA__" type="application/json">
+        val html = """<html><script id="__NEXT_DATA__" type="application/json" crossorigin="anonymous">
             {"props":{"pageProps":{"initialJobList":{"data":[{"id":7,"name":"Dev"},{"id":8,"name":"QA"}],
             "pagination":{"total":42}}}}}</script></html>"""
         val p = NextDataParser.parse(html, mapper)
