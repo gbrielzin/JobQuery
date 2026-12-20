@@ -48,11 +48,13 @@ Todos são **teste de carga sintético**: ids falsos em cima das vagas reais, co
 
 ```powershell
 cd jvm
-gradle --no-daemon build          # compila e roda os 12 testes unitários
+gradle --no-daemon build          # compila e roda os 17 testes unitários
 docker compose up -d              # Kafka + Postgres (Postgres na porta 5433)
 docker exec jobquery-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic vagas.eventos --partitions 3 --replication-factor 1
 
 # terminal 1: o processador (API em http://localhost:8081)
+# a senha da API vem de variável de ambiente (nunca do código); sem ela, a API gera uma temporária e mostra no log
+$env:JOBQUERY_API_PASSWORD = "<escolha-uma-senha-local>"
 java -Xmx256m -jar processor-java/build/libs/processor-java.jar
 
 # terminal 2: o coletor
@@ -60,7 +62,7 @@ cd collector-kotlin
 java -Xmx256m -jar build/libs/collector-kotlin.jar --jobquery.modo=seed
 java -Xmx256m -jar build/libs/collector-kotlin.jar --jobquery.modo=live --jobquery.live.max-pedidos=15
 
-# teste de carga (com o processador no ar)
+# teste de carga (com o processador no ar; use a mesma JOBQUERY_API_PASSWORD do terminal 1)
 cd ..
 py -3 carga.py 10000 100000 1000000      # JVM
 py -3 carga.py --so-python 100000        # linha de base Python+SQLite
@@ -73,6 +75,26 @@ docker compose down; docker desktop stop
 ```
 
 API: `GET /api/stats/por-cidade`, `/api/stats/por-modelo`, `/api/vagas?cidade=Vitória`, `/api/carga/resumo`. Métricas: `/actuator/metrics/jobquery.eventos.processados`, `/actuator/prometheus`.
+
+### Autenticação (JWT)
+Tudo exige token, menos `GET /actuator/health` e `POST /api/auth/token`.
+
+```powershell
+$t = (Invoke-RestMethod -Method Post http://localhost:8081/api/auth/token -ContentType "application/json" `
+      -Body '{"usuario":"dev","senha":"<a mesma senha>"}').access_token
+Invoke-RestMethod http://localhost:8081/api/stats/por-cidade -Headers @{Authorization = "Bearer $t"}
+```
+
+| Variável | Para quê | Padrão |
+|---|---|---|
+| `JOBQUERY_JWT_SECRET` | segredo HMAC que assina o token (HS256, 32+ caracteres) | um segredo **só de desenvolvimento**, escrito no `application.yml`. Em qualquer ambiente fora do notebook, defina o seu |
+| `JOBQUERY_API_USER` | usuário de dev | `dev` |
+| `JOBQUERY_API_PASSWORD` | senha de dev | nenhuma: a API gera uma aleatória a cada subida e mostra no log |
+| `JOBQUERY_JWT_TTL` | validade do token em segundos | `3600` |
+
+**Trade-off:** JWT assinado com segredo compartilhado (HS256) é simples e não precisa de servidor de login. O preço é que quem tem o segredo pode emitir token, e não dá para revogar um token antes de vencer (por isso a validade curta). Num banco, o normal é OAuth2 com um servidor de identidade e chaves assimétricas (RS256); a API já está montada como *resource server*, então trocar o decodificador é a única mudança.
+
+Testes (`SegurancaApiTest`, 5): sem token → 401; login certo → token → 200; senha errada → 401; token vencido → 401; token adulterado → 401.
 As estatísticas ignoram as linhas sintéticas (coluna `sintetica`).
 
 ## Trade-offs (as escolhas e o que custaram)

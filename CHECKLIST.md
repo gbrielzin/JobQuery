@@ -36,7 +36,7 @@ Legenda: % = quanto aparece nas vagas de banco · 🎓 = bloco da prova CLF-C02 
 ## P2. Dados e API
 - [x] **8. Camada prata em PostgreSQL** **(feito em 20/12, branch `stack-jvm`: bronze em jsonb + prata com upsert idempotente; 1.308 vagas reais; teste de integração)** (46% SQL): a vaga crua vira tabela limpa (empresa, cidade, tipo, modelo, salário quando houver).
   Frase: *"Modelar e otimizar bancos de dados relacionais (PostgreSQL)."*
-- [~] **9. API REST** (62%): **feita em 20/12 em Java + Spring Boot** (`/api/stats/por-cidade`, `/api/stats/por-modelo`, `/api/vagas`). **Falta a autenticação JWT.**
+- [x] **9. API REST** (62%): **feita em 20/12 em Java + Spring Boot** (`/api/stats/por-cidade`, `/api/stats/por-modelo`, `/api/vagas`) **com autenticação JWT (Spring Security, HS256, segredo por variável de ambiente; 5 testes: sem token, token vencido e token adulterado → 401).**
   Frase: *"Implementar APIs REST com autenticação e autorização (JWT)."*
 - [ ] **10. CI/CD no GitHub Actions** (55%): os testes rodam a cada push. Depende da decisão de subir o projeto para o GitHub.
   Frase: *"Manter pipelines de CI/CD."*
@@ -53,7 +53,7 @@ Legenda: % = quanto aparece nas vagas de banco · 🎓 = bloco da prova CLF-C02 
 
 ## Já feito (19 e 20/12)
 - [x] **Teste de carga sintético (20/12, `jvm/resultados_carga.csv`):** 1 milhão de eventos em 53 s com a JVM, contra 197 s no Python + SQLite (−73% de tempo, 21.081 × 5.074 eventos/s), 0 duplicados gravados nos dois. Em 10 mil eventos, empate.
-- [x] **Testes:** 12 pytest + 12 unitários na JVM + 1 de integração com o Postgres = 25
+- [x] **Testes:** 12 pytest + 17 unitários na JVM (7 Kotlin + 10 Java, 5 deles de segurança) + 1 de integração com o Postgres = 30
 - [x] Pitch ensaiável e tópicos do LinkedIn em `PITCH.md`
 - [x] Idempotência por chave natural (ID da vaga, link) e upsert
 - [x] Rate limiting e circuit breaker (parada depois de 5 erros seguidos)

@@ -19,3 +19,9 @@ management:
   endpoints.web.exposure.include: health,metrics,prometheus
   metrics.distribution.percentiles.jobquery.eventos.latencia: 0.5,0.95
 jobquery.topico: vagas.eventos
+# JWT: em produção, defina JOBQUERY_JWT_SECRET (32+ caracteres) e JOBQUERY_API_PASSWORD.
+# O segredo padrão abaixo é só para desenvolvimento local.
+jobquery.jwt.segredo: ${JOBQUERY_JWT_SECRET:dev-only-segredo-local-troque-em-producao-0001}
+jobquery.jwt.validade-segundos: ${JOBQUERY_JWT_TTL:3600}
+jobquery.auth.usuario: ${JOBQUERY_API_USER:dev}
+jobquery.auth.senha: ${JOBQUERY_API_PASSWORD:}

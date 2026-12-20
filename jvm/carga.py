@@ -4,7 +4,7 @@ Uso: py -3 carga.py 10000 100000 1000000      (com o docker compose e o processo
      py -3 carga.py --so-python 10000          (só a linha de base)
 Resultados vão para resultados_carga.csv. Todos os números são de TESTE DE CARGA SINTÉTICO.
 """
-import csv, json, random, sqlite3, subprocess, sys, tempfile, time, urllib.request
+import csv, json, os, random, sqlite3, subprocess, sys, tempfile, time, urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -21,8 +21,25 @@ def ram_livre_gb():
     return round(int(out.strip() or 0) / 1024 / 1024, 1)
 
 
+_TOKEN = None
+
+
+def token():
+    """Pede o JWT à API com o usuário de dev (as mesmas variáveis do processor-java)."""
+    global _TOKEN
+    if _TOKEN is None:
+        senha = os.environ.get("JOBQUERY_API_PASSWORD")
+        if not senha:
+            sys.exit("Defina JOBQUERY_API_PASSWORD (a mesma usada ao subir o processor-java).")
+        corpo = json.dumps({"usuario": os.environ.get("JOBQUERY_API_USER", "dev"), "senha": senha}).encode()
+        req = urllib.request.Request(API + "/api/auth/token", data=corpo, method="POST",
+                                     headers={"Content-Type": "application/json"})
+        _TOKEN = json.loads(urllib.request.urlopen(req, timeout=30).read())["access_token"]
+    return _TOKEN
+
+
 def api(caminho, metodo="GET"):
-    req = urllib.request.Request(API + caminho, method=metodo)
+    req = urllib.request.Request(API + caminho, method=metodo, headers={"Authorization": "Bearer " + token()})
     return json.loads(urllib.request.urlopen(req, timeout=30).read())
 
 
