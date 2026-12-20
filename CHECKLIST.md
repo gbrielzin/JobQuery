@@ -34,24 +34,27 @@ Legenda: % = quanto aparece nas vagas de banco · 🎓 = bloco da prova CLF-C02 
   Frase: *"Provisionar infraestrutura como código, de forma reprodutível."*
 
 ## P2. Dados e API
-- [ ] **8. Camada prata em PostgreSQL** (46% SQL): a vaga crua vira tabela limpa (empresa, cidade, tipo, modelo, salário quando houver).
+- [x] **8. Camada prata em PostgreSQL** **(feito em 20/12, branch `stack-jvm`: bronze em jsonb + prata com upsert idempotente; 1.308 vagas reais; teste de integração)** (46% SQL): a vaga crua vira tabela limpa (empresa, cidade, tipo, modelo, salário quando houver).
   Frase: *"Modelar e otimizar bancos de dados relacionais (PostgreSQL)."*
-- [ ] **9. API REST** (62%) com FastAPI, servindo os agregados, com autenticação JWT.
+- [~] **9. API REST** (62%): **feita em 20/12 em Java + Spring Boot** (`/api/stats/por-cidade`, `/api/stats/por-modelo`, `/api/vagas`). **Falta a autenticação JWT.**
   Frase: *"Implementar APIs REST com autenticação e autorização (JWT)."*
 - [ ] **10. CI/CD no GitHub Actions** (55%): os testes rodam a cada push. Depende da decisão de subir o projeto para o GitHub.
   Frase: *"Manter pipelines de CI/CD."*
 
 ## P3. A linguagem dos bancos
-- [ ] **11b. Kotlin + Spring Boot** (adicionado em 20/12, está na headline): a API do item 9 reescrita em Kotlin.
+- [x] **11b. Kotlin + Spring Boot** **(feito em 20/12: o coletor foi reescrito em Kotlin, nos modos seed, live e loadtest; 7 testes)**. A API ficou em Java.
   Frase: *"Desenvolver serviços em Kotlin com Spring Boot."*
-- [ ] **11. Java + Spring Boot** (59%): reescrever o consumidor da fila SQS em Java.
+- [x] **11. Java + Spring Boot** (59%) **(feito em 20/12: o processador consome do Kafka em lote com 3 consumidores e grava a prata; 5 testes unitários + 1 de integração)**. Quando o SQS chegar (item 4), o consumidor ganha a fonte SQS.
   Frase: *"Desenvolver e manter aplicações em Java com Spring Boot."*
 
 ## P4. Conhecer, não dominar (1 fim de semana cada; no README, explicar por que não foi para produção)
 - [ ] **12. Kubernetes local** (kind) rodando o consumidor. Frase pronta: *"Não usei em produção porque é um serviço só; Kubernetes faz sentido com muitos serviços e times."*
-- [ ] **13. Kafka de verdade** (promovido em 20/12, está na headline): cada vaga nova vira evento; consumidores de alerta e de análise; reprocessar o bronze relendo o histórico (o SQS apaga a mensagem, o Kafka guarda). Comparar com o SQS no README.
+- [x] **13. Kafka de verdade** **(feito em 20/12: tópico `vagas.eventos` com 3 partições; replay de 1,21 milhão de eventos com 0 linhas novas; falta o consumidor de alertas)** (promovido em 20/12, está na headline): cada vaga nova vira evento; consumidores de alerta e de análise; reprocessar o bronze relendo o histórico (o SQS apaga a mensagem, o Kafka guarda). Comparar com o SQS no README.
 
 ## Já feito (19 e 20/12)
+- [x] **Teste de carga sintético (20/12, `jvm/resultados_carga.csv`):** 1 milhão de eventos em 53 s com a JVM, contra 197 s no Python + SQLite (−73% de tempo, 21.081 × 5.074 eventos/s), 0 duplicados gravados nos dois. Em 10 mil eventos, empate.
+- [x] **Testes:** 12 pytest + 12 unitários na JVM + 1 de integração com o Postgres = 25
+- [x] Pitch ensaiável e tópicos do LinkedIn em `PITCH.md`
 - [x] Idempotência por chave natural (ID da vaga, link) e upsert
 - [x] Rate limiting e circuit breaker (parada depois de 5 erros seguidos)
 - [x] Arquitetura medalhão: bronze implementado
