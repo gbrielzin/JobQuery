@@ -1,5 +1,11 @@
 # Checklist JobQuery: construir o que os bancos pedem, falando como eles falam
 
+## Perfil-alvo (decisão do Gabriel, 20/12/2026)
+**Headline (inglês, padrão de mercado, sem contexto):** `Backend Engineer | Java | Kotlin | Spring Boot | Kafka | AWS Certified`
+- AWS aparece só como **AWS Certified** (a certificação prova os serviços; ninguém lista Lambda/SQS no título).
+- Base: Yudi Ganeko (formato dos tópicos: verbo + número + como), Filipe Suhett (ES → fintech, Cloud Practitioner), 10 headlines de backend do Itaú (20/12).
+- Cada ferramenta da headline só entra no perfil real quando o item do checklist correspondente estiver feito.
+
 **Base:** 99 vagas de backend de bancos e fintechs (estudo de 18/12/2026, `analises/2026-12-18_stack_backend`). O BTG tem 47 delas, então ele puxa o resultado.
 **Regra:** cada item fecha com **antes × depois medido** (registrado no README) e com a **frase no idioma da vaga** para o currículo e a entrevista.
 **Prioridade:** a prova da AWS vem primeiro. Cada peça da AWS é feita **depois de estudar o bloco** correspondente da prova (a teoria vira prática).
@@ -36,12 +42,14 @@ Legenda: % = quanto aparece nas vagas de banco · 🎓 = bloco da prova CLF-C02 
   Frase: *"Manter pipelines de CI/CD."*
 
 ## P3. A linguagem dos bancos
+- [ ] **11b. Kotlin + Spring Boot** (adicionado em 20/12, está na headline): a API do item 9 reescrita em Kotlin.
+  Frase: *"Desenvolver serviços em Kotlin com Spring Boot."*
 - [ ] **11. Java + Spring Boot** (59%): reescrever o consumidor da fila SQS em Java.
   Frase: *"Desenvolver e manter aplicações em Java com Spring Boot."*
 
 ## P4. Conhecer, não dominar (1 fim de semana cada; no README, explicar por que não foi para produção)
 - [ ] **12. Kubernetes local** (kind) rodando o consumidor. Frase pronta: *"Não usei em produção porque é um serviço só; Kubernetes faz sentido com muitos serviços e times."*
-- [ ] **13. Kafka local** no lugar do SQS, comparando os dois.
+- [ ] **13. Kafka de verdade** (promovido em 20/12, está na headline): cada vaga nova vira evento; consumidores de alerta e de análise; reprocessar o bronze relendo o histórico (o SQS apaga a mensagem, o Kafka guarda). Comparar com o SQS no README.
 
 ## Já feito (19 e 20/12)
 - [x] Idempotência por chave natural (ID da vaga, link) e upsert
