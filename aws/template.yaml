@@ -1,0 +1,174 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  JobQuery na AWS (fase 5). EventBridge dispara o agendador 1x por dia; ele enche a fila SQS;
+  o coletor consome a fila e grava o JSON cru no S3 (bronze). Erros vão para a DLQ e
+  disparam alarme no CloudWatch, que avisa por e-mail via SNS. Nada fica ligado: é tudo serverless.
+
+Parameters:
+  EmailAlerta:
+    Type: String
+    Description: E-mail que recebe os alarmes (a AWS manda um link de confirmação).
+  Estados:
+    Type: String
+    Default: "Espírito Santo"
+    Description: Estados separados por vírgula, como o portal escreve (ex. "Espírito Santo,São Paulo,Minas Gerais").
+  Termos:
+    Type: String
+    Default: ""
+    Description: Termos de busca separados por vírgula. Vazio = lista padrão do agendador.
+  MaxPaginas:
+    Type: Number
+    Default: 9
+    Description: Páginas por busca (o portal entrega no máximo ~100 vagas por busca, 12 por página).
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    MemorySize: 256
+    CodeUri: coletor/
+    LoggingConfig:
+      LogFormat: JSON
+
+Resources:
+  # 🎓 S3 (armazenamento de objetos): o bronze, cru e barato, fechado para a internet.
+  BronzeBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          - Id: bronze-vai-para-ia-depois-de-30-dias
+            Status: Enabled
+            Transitions:
+              - StorageClass: STANDARD_IA
+                TransitionInDays: 30
+
+  # 🎓 SQS (fila): desacopla quem pede de quem faz. A DLQ guarda o que falhou 3 vezes.
+  FilaBuscasDLQ:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600 # 14 dias
+  FilaBuscas:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 360 # 6x o timeout do coletor (recomendação da AWS)
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt FilaBuscasDLQ.Arn
+        maxReceiveCount: 3
+
+  # 🎓 Lambda + EventBridge (serverless): roda 1x por dia, às 06:00 UTC (03:00 em Brasília).
+  AgendadorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: agendador.handler
+      Timeout: 30
+      Environment:
+        Variables:
+          QUEUE_URL: !Ref FilaBuscas
+          ESTADOS: !Ref Estados
+          TERMOS: !Ref Termos
+      # 🎓 IAM, menor privilégio: o agendador só pode mandar mensagem para ESTA fila.
+      Policies:
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt FilaBuscas.QueueName
+      Events:
+        Diario:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(0 6 * * ? *)
+
+  # 🎓 Lambda consumindo SQS: no máximo 2 coletores ao mesmo tempo (educação com o portal).
+  ColetorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: coletor.handler
+      Timeout: 60
+      Environment:
+        Variables:
+          BUCKET: !Ref BronzeBucket
+          MAX_PAGINAS: !Ref MaxPaginas
+      # 🎓 IAM, menor privilégio: só grava neste bucket (o SAM adiciona sozinho a leitura da fila do evento).
+      Policies:
+        - S3WritePolicy:
+            BucketName: !Ref BronzeBucket
+      Events:
+        Fila:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt FilaBuscas.Arn
+            BatchSize: 1
+            ScalingConfig:
+              MaximumConcurrency: 2
+
+  # Logs com prazo de validade: sem isso, guardam para sempre e custam.
+  AgendadorLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AgendadorFunction}
+      RetentionInDays: 14
+  ColetorLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ColetorFunction}
+      RetentionInDays: 14
+
+  # 🎓 SNS (notificação, empurra para pessoas) × SQS (fila, guarda para máquinas).
+  AlertaTopico:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref EmailAlerta
+
+  # 🎓 CloudWatch (métricas e alarmes) × CloudTrail (quem fez o quê na conta).
+  AlarmeErrosColetor:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: O coletor deu erro (portal fora do ar ou mudou o formato).
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref ColetorFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertaTopico]
+  AlarmeDLQ:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Alguma busca falhou 3 vezes e caiu na DLQ.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt FilaBuscasDLQ.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertaTopico]
+
+Outputs:
+  Bucket:
+    Description: Onde o bronze fica (bronze/estado=.../dia=.../termo.json)
+    Value: !Ref BronzeBucket
+  Fila:
+    Value: !Ref FilaBuscas
+  DLQ:
+    Value: !Ref FilaBuscasDLQ

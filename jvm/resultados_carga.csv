@@ -7,3 +7,5 @@ data,rotulo,escala,stack,eventos_s,p50_ms,p95_ms,tempo_total_s,duplicados_entrad
 2026-12-20T04:04:03,teste de carga sintético,1000000,Kotlin+Kafka+Java+Postgres,21081,15721,26747,53.0,100229,899771,899771,0,0.1
 2026-12-20T04:07:31,teste de carga sintético,1000000,Python+SQLite (antes),5074,,,197.1,99768,900232,900232,0,0.2
 2026-12-20T04:12:00,replay do histórico (teste de carga sintético),1211308,Kotlin+Kafka+Java+Postgres (replay),37919,,,31.9,1211308,0,0,0,
+2026-12-20T04:53:28,teste de carga sintético (memória: antes dos ajustes),1000000,Kotlin+Kafka+Java+Postgres,24868,13716,24056,46.6,100229,899771,899771,0,0.3
+2026-12-20T04:55:59,teste de carga sintético (memória: depois dos ajustes),1000000,Kotlin+Kafka+Java+Postgres,19658,21943,33601,58.3,100229,899771,899771,0,0.4

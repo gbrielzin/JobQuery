@@ -17,14 +17,21 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_NUM_PARTITIONS: 3
+      KAFKA_LOG_DIRS: /var/lib/kafka/data      # sem isto o Kafka grava em /tmp do contêiner e o volume fica vazio
       KAFKA_LOG_RETENTION_HOURS: 168
-      KAFKA_HEAP_OPTS: "-Xmx384m -Xms256m"
+      KAFKA_HEAP_OPTS: "-Xmx256m -Xms128m"     # era -Xmx384m; ver jvm/README.md, seção Memória
+      KAFKA_LOG_SEGMENT_BYTES: 134217728       # segmentos de 128 MB (padrão 1 GB): menos cache por arquivo
+    mem_limit: 640m                            # teto: o cache de disco do contêiner não cresce sem limite
     volumes: [kafka_data:/var/lib/kafka/data]
 
   postgres:
     image: postgres:16-alpine
     container_name: jobquery-postgres
     ports: ["5433:5432"]
+    # memória enxuta para notebook (padrão: shared_buffers 128MB, max_connections 100)
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "work_mem=4MB", "-c", "maintenance_work_mem=32MB",
+              "-c", "max_connections=30", "-c", "effective_cache_size=256MB"]
+    mem_limit: 384m
     environment:
       POSTGRES_DB: jobquery
       POSTGRES_USER: jobquery

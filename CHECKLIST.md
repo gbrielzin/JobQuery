@@ -19,26 +19,26 @@ Legenda: % = quanto aparece nas vagas de banco · 🎓 = bloco da prova CLF-C02 
 ## P1. Núcleo AWS (a prova + os 4 itens mais pedidos)
 - [x] **1. Testes automatizados** (72%): pytest para a idempotência, o status e o parser. **Feito em 20/12: 0 → 12 testes, todos passando em 0,4 s.**
   Frase: *"Escrever testes automatizados (unitários e de integração), garantindo a qualidade e a confiabilidade."*
-- [ ] **2. Bronze no Amazon S3** (75% AWS): cada varredura grava o JSON cru no S3, separado por estado e dia (🎓 S3 × EBS × EFS).
+- [~] **2. Bronze no Amazon S3** (75% AWS): cada varredura grava o JSON cru no S3, separado por estado e dia (🎓 S3 × EBS × EFS). **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Construir data lake em camadas (bronze/prata/ouro) no Amazon S3."*
-- [ ] **3. Coletor serverless:** AWS Lambda agendada pelo Amazon EventBridge (🎓 Lambda, serverless). O limite de 15 min da Lambda obriga a quebrar o trabalho em partes, e isso leva ao item 4.
+- [~] **3. Coletor serverless:** AWS Lambda agendada pelo Amazon EventBridge (🎓 Lambda, serverless). O limite de 15 min da Lambda obriga a quebrar o trabalho em partes, e isso leva ao item 4. **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Desenvolver aplicações serverless orientadas a eventos na AWS."*
-- [ ] **4. Fila Amazon SQS** (74% mensageria): a fila da bola de neve vira SQS, com vários consumidores em paralelo e uma fila para as mensagens que falharam (DLQ) (🎓 SQS × SNS).
+- [~] **4. Fila Amazon SQS** (74% mensageria): a fila da bola de neve vira SQS, com vários consumidores em paralelo e uma fila para as mensagens que falharam (DLQ) (🎓 SQS × SNS). **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Utilizar mensageria para desacoplar componentes e construir soluções resilientes, pensadas para falhas."*
   Antes × depois: tempo da varredura de um estado, em sequência × em paralelo.
-- [ ] **5. Observabilidade no Amazon CloudWatch** (69%): métricas de pedidos, erros e vagas novas, logs e um alarme que manda e-mail pelo SNS (🎓 CloudWatch × CloudTrail, SNS).
+- [~] **5. Observabilidade no Amazon CloudWatch** (69%): métricas de pedidos, erros e vagas novas, logs e um alarme que manda e-mail pelo SNS (🎓 CloudWatch × CloudTrail, SNS). **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Garantir a observabilidade e realizar o monitoramento dos sistemas em produção."*
-- [ ] **6. IAM com menor privilégio:** uma role para a Lambda que só lê e grava o que precisa (🎓 domínio 2).
+- [~] **6. IAM com menor privilégio:** uma role para a Lambda que só lê e grava o que precisa (🎓 domínio 2). **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Aplicar boas práticas de segurança (princípio do menor privilégio)."*
-- [ ] **7. Infraestrutura como código** com AWS SAM/CloudFormation: a infraestrutura inteira sobe com um comando (🎓 CloudFormation).
+- [~] **7. Infraestrutura como código** com AWS SAM/CloudFormation: a infraestrutura inteira sobe com um comando (🎓 CloudFormation). **(template pronto em `aws/`, falta deploy: precisa da conta)**
   Frase: *"Provisionar infraestrutura como código, de forma reprodutível."*
 
 ## P2. Dados e API
 - [x] **8. Camada prata em PostgreSQL** **(feito em 20/12, branch `stack-jvm`: bronze em jsonb + prata com upsert idempotente; 1.308 vagas reais; teste de integração)** (46% SQL): a vaga crua vira tabela limpa (empresa, cidade, tipo, modelo, salário quando houver).
   Frase: *"Modelar e otimizar bancos de dados relacionais (PostgreSQL)."*
-- [~] **9. API REST** (62%): **feita em 20/12 em Java + Spring Boot** (`/api/stats/por-cidade`, `/api/stats/por-modelo`, `/api/vagas`). **Falta a autenticação JWT.**
+- [x] **9. API REST** (62%): **feita em 20/12 em Java + Spring Boot** (`/api/stats/por-cidade`, `/api/stats/por-modelo`, `/api/vagas`) **com autenticação JWT (Spring Security, HS256, segredo por variável de ambiente; 5 testes: sem token, token vencido e token adulterado → 401).**
   Frase: *"Implementar APIs REST com autenticação e autorização (JWT)."*
-- [ ] **10. CI/CD no GitHub Actions** (55%): os testes rodam a cada push. Depende da decisão de subir o projeto para o GitHub.
+- [~] **10. CI/CD no GitHub Actions** (55%): **pronto localmente, falta publicar no GitHub** (20/12: `.github/workflows/ci.yml` com 3 jobs: pytest, `gradle build` com os testes unitários de Kotlin e Java, e o teste de integração contra um Postgres de serviço). Roda a cada push e pull request assim que o repositório subir.
   Frase: *"Manter pipelines de CI/CD."*
 
 ## P3. A linguagem dos bancos
@@ -53,7 +53,7 @@ Legenda: % = quanto aparece nas vagas de banco · 🎓 = bloco da prova CLF-C02 
 
 ## Já feito (19 e 20/12)
 - [x] **Teste de carga sintético (20/12, `jvm/resultados_carga.csv`):** 1 milhão de eventos em 53 s com a JVM, contra 197 s no Python + SQLite (−73% de tempo, 21.081 × 5.074 eventos/s), 0 duplicados gravados nos dois. Em 10 mil eventos, empate.
-- [x] **Testes:** 12 pytest + 12 unitários na JVM + 1 de integração com o Postgres = 25
+- [x] **Testes:** 12 pytest + 17 unitários na JVM (7 Kotlin + 10 Java, 5 deles de segurança) + 1 de integração com o Postgres = 30
 - [x] Pitch ensaiável e tópicos do LinkedIn em `PITCH.md`
 - [x] Idempotência por chave natural (ID da vaga, link) e upsert
 - [x] Rate limiting e circuit breaker (parada depois de 5 erros seguidos)
