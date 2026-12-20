@@ -38,7 +38,7 @@ Legenda: % = quanto aparece nas vagas de banco · 🎓 = bloco da prova CLF-C02 
   Frase: *"Modelar e otimizar bancos de dados relacionais (PostgreSQL)."*
 - [x] **9. API REST** (62%): **feita em 20/12 em Java + Spring Boot** (`/api/stats/por-cidade`, `/api/stats/por-modelo`, `/api/vagas`) **com autenticação JWT (Spring Security, HS256, segredo por variável de ambiente; 5 testes: sem token, token vencido e token adulterado → 401).**
   Frase: *"Implementar APIs REST com autenticação e autorização (JWT)."*
-- [ ] **10. CI/CD no GitHub Actions** (55%): os testes rodam a cada push. Depende da decisão de subir o projeto para o GitHub.
+- [~] **10. CI/CD no GitHub Actions** (55%): **pronto localmente, falta publicar no GitHub** (20/12: `.github/workflows/ci.yml` com 3 jobs: pytest, `gradle build` com os testes unitários de Kotlin e Java, e o teste de integração contra um Postgres de serviço). Roda a cada push e pull request assim que o repositório subir.
   Frase: *"Manter pipelines de CI/CD."*
 
 ## P3. A linguagem dos bancos
