@@ -1,0 +1,95 @@
+total 142
+Counter({'btgpactual': 47, 'inter': 16, 'c6bank': 9, 'grupoboticario': 7, 'ifoodcarreiras': 6, 'stone': 6, 'quintoandar': 5, 'gympass': 5, 'pagseguro': 5, 'vtex': 4, 'ciandt': 4, 'localiza': 4, 'ebanx': 3, 'swile': 3, 'vemproitau': 3, 'xpinc': 2, 'clara': 2, 'agibank': 2, 'jusbrasil': 2, 'nubank': 2, 'trustly': 1, 'creditas': 1, 'compass': 1, 'sicredi': 1, 'ame': 1})
+Counter({'senior': 71, 'pleno': 31, 'sem_nivel': 28, 'junior': 11, 'estagio': 1})
+tecnologia,todas (n=142),estagio+junior (n=12),pleno (n=31),senior (n=71),sem_nivel (n=28)
+Testes,74%,83%,81%,76%,57%
+Mensageria/eventos,71%,75%,84%,66%,68%
+Sist. distribuidos/escala,69%,50%,81%,65%,75%
+AWS,68%,58%,74%,66%,71%
+REST/APIs,67%,67%,71%,75%,43%
+Observabilidade,66%,58%,81%,61%,68%
+Microsservicos,54%,67%,58%,52%,46%
+Java,52%,58%,48%,58%,39%
+Clean Arch/SOLID/DDD,51%,50%,52%,48%,57%
+CI/CD,49%,42%,48%,52%,46%
+SQL (qualquer),47%,42%,52%,46%,46%
+Ingles,44%,17%,45%,49%,43%
+Kubernetes,44%,8%,68%,42%,36%
+Kafka,43%,25%,42%,52%,29%
+IA/LLM,39%,42%,23%,44%,43%
+Git,36%,58%,39%,31%,36%
+C#/.NET,35%,33%,42%,20%,68%
+Docker,35%,17%,39%,39%,29%
+RabbitMQ,34%,50%,26%,31%,43%
+SQS/SNS,32%,25%,39%,31%,29%
+PostgreSQL,30%,17%,32%,32%,25%
+Spring,27%,17%,42%,28%,11%
+MongoDB,24%,25%,35%,23%,14%
+Kotlin,20%,33%,10%,28%,7%
+Node/TypeScript,19%,42%,19%,10%,32%
+Azure,17%,17%,10%,14%,32%
+Terraform/IaC,16%,0%,6%,27%,7%
+Redis,15%,25%,16%,14%,11%
+NoSQL,15%,25%,10%,15%,14%
+Go,12%,8%,3%,18%,7%
+Python,11%,0%,10%,10%,21%
+DynamoDB,11%,17%,19%,7%,11%
+GCP,9%,25%,6%,10%,4%
+MySQL,7%,8%,13%,6%,4%
+Linux,6%,8%,3%,10%,0%
+GraphQL,4%,8%,3%,6%,0%
+Ruby,4%,8%,3%,3%,4%
+PHP,2%,0%,3%,3%,0%
+Rust,2%,8%,0%,3%,0%
+Clojure,1%,0%,0%,3%,0%
+Elixir,1%,0%,3%,0%,4%
+Scala,1%,0%,0%,3%,0%
+FastAPI/Django/Flask,1%,0%,0%,3%,0%
+gRPC,1%,0%,0%,3%,0%
+
+tecnologia,media entre empresas (n_empresas=25),n_empresas_que_citam
+REST/APIs,72%,22
+Testes,71%,21
+Mensageria/eventos,64%,21
+Observabilidade,62%,20
+Sist. distribuidos/escala,62%,21
+AWS,58%,19
+Java,50%,17
+IA/LLM,49%,17
+Microsservicos,47%,17
+Ingles,44%,13
+Clean Arch/SOLID/DDD,44%,17
+CI/CD,42%,16
+SQL (qualquer),42%,16
+Kafka,42%,17
+Git,37%,15
+Kubernetes,31%,14
+RabbitMQ,31%,12
+Docker,30%,12
+Spring,24%,9
+Kotlin,23%,10
+PostgreSQL,23%,12
+C#/.NET,20%,9
+Terraform/IaC,19%,11
+SQS/SNS,17%,9
+MongoDB,17%,7
+Go,17%,6
+Azure,17%,7
+NoSQL,16%,10
+Python,13%,8
+Redis,12%,8
+Node/TypeScript,12%,8
+Linux,11%,6
+GCP,10%,8
+MySQL,9%,6
+DynamoDB,8%,7
+GraphQL,7%,4
+Ruby,6%,4
+Clojure,4%,1
+Scala,4%,2
+PHP,4%,1
+Rust,3%,2
+gRPC,2%,2
+Elixir,1%,2
+FastAPI/Django/Flask,0%,2
+

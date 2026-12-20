@@ -1,0 +1,242 @@
+{
+ "São Paulo|programa de estágio": {
+  "total": 76,
+  "lidas": 36,
+  "adm": 17,
+  "sup": 33,
+  "so_med": 1,
+  "vr": 27,
+  "n_bolsa": 5,
+  "bolsa_mediana": 2500.0
+ },
+ "São Paulo|estágio administração": {
+  "total": 27,
+  "lidas": 27,
+  "adm": 26,
+  "sup": 26,
+  "so_med": 1,
+  "vr": 21,
+  "n_bolsa": 9,
+  "bolsa_mediana": 1500.0
+ },
+ "São Paulo|estágio financeiro": {
+  "total": 14,
+  "lidas": 14,
+  "adm": 11,
+  "sup": 13,
+  "so_med": 0,
+  "vr": 11,
+  "n_bolsa": 4,
+  "bolsa_mediana": 1500.0
+ },
+ "São Paulo|estágio planejamento": {
+  "total": 11,
+  "lidas": 11,
+  "adm": 4,
+  "sup": 9,
+  "so_med": 0,
+  "vr": 7,
+  "n_bolsa": 1,
+  "bolsa_mediana": 1500.0
+ },
+ "São Paulo|estágio supply chain": {
+  "total": 4,
+  "lidas": 4,
+  "adm": 3,
+  "sup": 4,
+  "so_med": 0,
+  "vr": 2,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "São Paulo|estágio logística": {
+  "total": 7,
+  "lidas": 7,
+  "adm": 5,
+  "sup": 7,
+  "so_med": 0,
+  "vr": 5,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "São Paulo|estágio comercial": {
+  "total": 15,
+  "lidas": 15,
+  "adm": 9,
+  "sup": 10,
+  "so_med": 4,
+  "vr": 11,
+  "n_bolsa": 7,
+  "bolsa_mediana": 1200.0
+ },
+ "São Paulo|estágio marketing": {
+  "total": 16,
+  "lidas": 16,
+  "adm": 7,
+  "sup": 15,
+  "so_med": 0,
+  "vr": 12,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "São Paulo|estágio recursos humanos": {
+  "total": 7,
+  "lidas": 7,
+  "adm": 7,
+  "sup": 7,
+  "so_med": 0,
+  "vr": 6,
+  "n_bolsa": 2,
+  "bolsa_mediana": 1550.0
+ },
+ "São Paulo|estágio dados": {
+  "total": 7,
+  "lidas": 7,
+  "adm": 2,
+  "sup": 6,
+  "so_med": 0,
+  "vr": 4,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "São Paulo|estágio business intelligence": {
+  "total": 0,
+  "lidas": 0,
+  "adm": 0,
+  "sup": 0,
+  "so_med": 0,
+  "vr": 0,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "São Paulo|estágio compras": {
+  "total": 7,
+  "lidas": 7,
+  "adm": 6,
+  "sup": 6,
+  "so_med": 0,
+  "vr": 6,
+  "n_bolsa": 2,
+  "bolsa_mediana": 1820.5
+ },
+ "Minas Gerais|programa de estágio": {
+  "total": 14,
+  "lidas": 14,
+  "adm": 7,
+  "sup": 12,
+  "so_med": 2,
+  "vr": 13,
+  "n_bolsa": 1,
+  "bolsa_mediana": 1250.0
+ },
+ "Minas Gerais|estágio administração": {
+  "total": 2,
+  "lidas": 2,
+  "adm": 2,
+  "sup": 2,
+  "so_med": 0,
+  "vr": 1,
+  "n_bolsa": 1,
+  "bolsa_mediana": 2473.0
+ },
+ "Minas Gerais|estágio financeiro": {
+  "total": 3,
+  "lidas": 3,
+  "adm": 1,
+  "sup": 3,
+  "so_med": 0,
+  "vr": 2,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "Minas Gerais|estágio planejamento": {
+  "total": 0,
+  "lidas": 0,
+  "adm": 0,
+  "sup": 0,
+  "so_med": 0,
+  "vr": 0,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "Minas Gerais|estágio supply chain": {
+  "total": 0,
+  "lidas": 0,
+  "adm": 0,
+  "sup": 0,
+  "so_med": 0,
+  "vr": 0,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "Minas Gerais|estágio logística": {
+  "total": 4,
+  "lidas": 4,
+  "adm": 2,
+  "sup": 3,
+  "so_med": 1,
+  "vr": 3,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "Minas Gerais|estágio comercial": {
+  "total": 2,
+  "lidas": 2,
+  "adm": 2,
+  "sup": 2,
+  "so_med": 0,
+  "vr": 2,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "Minas Gerais|estágio marketing": {
+  "total": 1,
+  "lidas": 1,
+  "adm": 0,
+  "sup": 1,
+  "so_med": 0,
+  "vr": 0,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "Minas Gerais|estágio recursos humanos": {
+  "total": 3,
+  "lidas": 3,
+  "adm": 2,
+  "sup": 3,
+  "so_med": 0,
+  "vr": 2,
+  "n_bolsa": 1,
+  "bolsa_mediana": 1105.0
+ },
+ "Minas Gerais|estágio dados": {
+  "total": 0,
+  "lidas": 0,
+  "adm": 0,
+  "sup": 0,
+  "so_med": 0,
+  "vr": 0,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "Minas Gerais|estágio business intelligence": {
+  "total": 0,
+  "lidas": 0,
+  "adm": 0,
+  "sup": 0,
+  "so_med": 0,
+  "vr": 0,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ },
+ "Minas Gerais|estágio compras": {
+  "total": 0,
+  "lidas": 0,
+  "adm": 0,
+  "sup": 0,
+  "so_med": 0,
+  "vr": 0,
+  "n_bolsa": 0,
+  "bolsa_mediana": null
+ }
+}

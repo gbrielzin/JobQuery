@@ -2,3 +2,8 @@ __pycache__/
 dados/
 *.db
 .env
+*.bak.xlsx
+# dados brutos de terceiros (perfis e relatos) ficam só locais
+analises/2026-12-18_stack_backend/perfis_raw.json
+analises/2026-12-18_stack_backend/juniores/
+analises/2026-12-18_stack_backend/perfis_lidos.csv

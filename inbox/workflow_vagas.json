@@ -1,0 +1,138 @@
+{
+  "name": "Vagas: e-mail -> IA -> planilha",
+  "nodes": [
+    {
+      "parameters": {
+        "mailbox": "Vagas/Processos",
+        "postProcessAction": "nothing",
+        "format": "simple",
+        "options": {
+          "customEmailConfig": "[[\"SINCE\", \"Oct 25, 2026\"]]"
+        }
+      },
+      "name": "Gmail: Vagas/Processos",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const PROMPT = `Você lê e-mails de processos seletivos de um candidato a vagas de estágio/emprego.\nResponda SÓ um JSON com estas chaves:\n- tipo: \"confirmacao\" (inscrição recebida), \"atualizacao\" (avançou, não avançou, teste, entrevista, proposta), \"alerta\" (lista de vagas sugeridas) ou \"outro\"\n- empresa: nome da empresa contratante (não a plataforma, ex: Gupy). null se não tiver\n- cargo: nome da vaga. null se não tiver\n- etapa: \"inscrito\", \"teste\", \"entrevista\", \"aprovado\", \"reprovado\" ou \"outro\"\n- status: resumo em português com até 90 caracteres, ex: \"Não avançou (e-mail Gupy 27/10)\"\n- link: link da vaga ou da próxima etapa. null se não tiver\n- prazo: data limite no formato AAAA-MM-DD. Se o e-mail não disser o ano, use o ano da \"Data do e-mail\". null se não tiver\nRegra: não invente nada. O que não estiver no e-mail fica null.`;\n\n// pula e-mail que já foi lido antes, pra não gastar chamada da IA\nconst fs = require('fs');\nconst ARQ = '/files/inbox_vagas.jsonl';\nconst vistos = new Set(\n  fs.existsSync(ARQ)\n    ? fs.readFileSync(ARQ, 'utf8').split('\\n').filter(Boolean).map((l) => JSON.parse(l).messageId)\n    : []\n);\nconst idDe = (e) => e.metadata?.['message-id'] || e.messageId || `${e.date}|${e.subject}`;\n\nreturn $input.all().filter(({ json: e }) => !vistos.has(idDe(e))).map(({ json: e }) => {\n  const corpo = (e.textPlain || e.text || (e.textHtml || e.html || '').replace(/<[^>]+>/g, ' '))\n    .replace(/\\s+/g, ' ').slice(0, 6000);\n  const id = idDe(e);\n  return {\n    json: {\n      messageId: id,\n      data: e.date,\n      remetente: e.from,\n      assunto: e.subject,\n      body: {\n        contents: [{ parts: [{ text: `${PROMPT}\\n\\nData do e-mail: ${e.date}\\nAssunto: ${e.subject}\\nDe: ${e.from}\\n\\n${corpo}` }] }],\n        generationConfig: { responseMimeType: 'application/json', temperature: 0 },\n      },\n    },\n  };\n});"
+      },
+      "name": "Prepara pedido pra IA",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 13000
+            }
+          }
+        }
+      },
+      "name": "IA lê o e-mail",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "// e-mail em que a IA falhou não é gravado, pra ser lido de novo na próxima vez\nconst emails = $('Prepara pedido pra IA').all();\nreturn $input.all().flatMap((item, i) => {\n  const e = emails[i].json;\n  try {\n    const ia = JSON.parse(item.json.candidates[0].content.parts[0].text);\n    return [{ json: { messageId: e.messageId, data: e.data, remetente: e.remetente, assunto: e.assunto, ...ia } }];\n  } catch (err) {\n    return [];\n  }\n});"
+      },
+      "name": "Interpreta resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst ARQ = '/files/inbox_vagas.jsonl';\nconst vistos = new Set(\n  fs.existsSync(ARQ)\n    ? fs.readFileSync(ARQ, 'utf8').split('\\n').filter(Boolean).map((l) => JSON.parse(l).messageId)\n    : []\n);\nconst novos = $input.all().filter(({ json }) => !vistos.has(json.messageId));\nfor (const { json } of novos) fs.appendFileSync(ARQ, JSON.stringify(json) + '\\n');\nreturn novos;"
+      },
+      "name": "Grava no inbox",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Gmail: Vagas/Processos": {
+      "main": [
+        [
+          {
+            "node": "Prepara pedido pra IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepara pedido pra IA": {
+      "main": [
+        [
+          {
+            "node": "IA lê o e-mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA lê o e-mail": {
+      "main": [
+        [
+          {
+            "node": "Interpreta resposta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpreta resposta": {
+      "main": [
+        [
+          {
+            "node": "Grava no inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

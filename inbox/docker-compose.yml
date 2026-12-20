@@ -1,0 +1,21 @@
+﻿# nome fixo: mantém o volume n8n_data (credenciais do Gmail) depois da mudança de pasta (19/12/2026)
+name: automacao-vagas-n8n
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:1.121.0
+    container_name: n8n-vagas
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+      - TZ=America/Sao_Paulo
+      - N8N_SECURE_COOKIE=false
+      # deixa o nÃ³ Code gravar o inbox em /files
+      - NODE_FUNCTION_ALLOW_BUILTIN=fs
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./dados:/files
+
+volumes:
+  n8n_data:

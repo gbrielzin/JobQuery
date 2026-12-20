@@ -1,0 +1,45 @@
+﻿tecnologia,media entre empresas (n_empresas=25),n_empresas_que_citam
+REST/APIs,72%,22
+Testes,71%,21
+Mensageria/eventos,64%,21
+Observabilidade,62%,20
+Sist. distribuidos/escala,62%,21
+AWS,58%,19
+Java,50%,17
+IA/LLM,49%,17
+Microsservicos,47%,17
+Ingles,44%,13
+Clean Arch/SOLID/DDD,44%,17
+CI/CD,42%,16
+SQL (qualquer),42%,16
+Kafka,42%,17
+Git,37%,15
+Kubernetes,31%,14
+RabbitMQ,31%,12
+Docker,30%,12
+Spring,24%,9
+Kotlin,23%,10
+PostgreSQL,23%,12
+C#/.NET,20%,9
+Terraform/IaC,19%,11
+SQS/SNS,17%,9
+MongoDB,17%,7
+Go,17%,6
+Azure,17%,7
+NoSQL,16%,10
+Python,13%,8
+Redis,12%,8
+Node/TypeScript,12%,8
+Linux,11%,6
+GCP,10%,8
+MySQL,9%,6
+DynamoDB,8%,7
+GraphQL,7%,4
+Ruby,6%,4
+Clojure,4%,1
+Scala,4%,2
+PHP,4%,1
+Rust,3%,2
+gRPC,2%,2
+Elixir,1%,2
+FastAPI/Django/Flask,0%,2

@@ -1,0 +1,146 @@
+{
+ "Espírito Santo|auxiliar de logística": {
+  "total": 21,
+  "vistos": 21,
+  "n_sal": 5,
+  "mediana": 1667.0
+ },
+ "Espírito Santo|assistente de logística": {
+  "total": 7,
+  "vistos": 7,
+  "n_sal": 0,
+  "mediana": null
+ },
+ "Espírito Santo|conferente": {
+  "total": 6,
+  "vistos": 6,
+  "n_sal": 1,
+  "mediana": 2149.0
+ },
+ "Espírito Santo|líder de logística": {
+  "total": 4,
+  "vistos": 4,
+  "n_sal": 0,
+  "mediana": null
+ },
+ "Espírito Santo|analista de logística": {
+  "total": 4,
+  "vistos": 4,
+  "n_sal": 0,
+  "mediana": null
+ },
+ "Espírito Santo|almoxarife": {
+  "total": 6,
+  "vistos": 6,
+  "n_sal": 0,
+  "mediana": null
+ },
+ "Espírito Santo|estoquista": {
+  "total": 18,
+  "vistos": 18,
+  "n_sal": 0,
+  "mediana": null
+ },
+ "Espírito Santo|assistente de PCP": {
+  "total": 0,
+  "vistos": 0,
+  "n_sal": 0,
+  "mediana": null
+ },
+ "Minas Gerais|auxiliar de logística": {
+  "total": 34,
+  "vistos": 34,
+  "n_sal": 1,
+  "mediana": 2074.0
+ },
+ "Minas Gerais|assistente de logística": {
+  "total": 6,
+  "vistos": 6,
+  "n_sal": 0,
+  "mediana": null
+ },
+ "Minas Gerais|conferente": {
+  "total": 30,
+  "vistos": 30,
+  "n_sal": 0,
+  "mediana": null
+ },
+ "Minas Gerais|líder de logística": {
+  "total": 4,
+  "vistos": 4,
+  "n_sal": 1,
+  "mediana": 2996.0
+ },
+ "Minas Gerais|analista de logística": {
+  "total": 12,
+  "vistos": 12,
+  "n_sal": 1,
+  "mediana": 4594.0
+ },
+ "Minas Gerais|almoxarife": {
+  "total": 36,
+  "vistos": 36,
+  "n_sal": 3,
+  "mediana": 1869.0
+ },
+ "Minas Gerais|estoquista": {
+  "total": 62,
+  "vistos": 36,
+  "n_sal": 1,
+  "mediana": 2996.0
+ },
+ "Minas Gerais|assistente de PCP": {
+  "total": 1,
+  "vistos": 1,
+  "n_sal": 0,
+  "mediana": null
+ },
+ "São Paulo|auxiliar de logística": {
+  "total": 100,
+  "vistos": 36,
+  "n_sal": 1,
+  "mediana": 2138.0
+ },
+ "São Paulo|assistente de logística": {
+  "total": 69,
+  "vistos": 36,
+  "n_sal": 1,
+  "mediana": 2300.0
+ },
+ "São Paulo|conferente": {
+  "total": 61,
+  "vistos": 36,
+  "n_sal": 3,
+  "mediana": 2631.0
+ },
+ "São Paulo|líder de logística": {
+  "total": 13,
+  "vistos": 13,
+  "n_sal": 1,
+  "mediana": 3487.0
+ },
+ "São Paulo|analista de logística": {
+  "total": 73,
+  "vistos": 36,
+  "n_sal": 2,
+  "mediana": 2980.0
+ },
+ "São Paulo|almoxarife": {
+  "total": 100,
+  "vistos": 36,
+  "n_sal": 2,
+  "mediana": 2268.0
+ },
+ "São Paulo|estoquista": {
+  "total": 100,
+  "vistos": 36,
+  "n_sal": 2,
+  "mediana": 2140.0
+ },
+ "São Paulo|assistente de PCP": {
+  "total": 4,
+  "vistos": 4,
+  "n_sal": 0,
+  "mediana": null
+ }
+}

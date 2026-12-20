@@ -1,0 +1,122 @@
+{
+ "Ribeirão Preto|estágio administração": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Ribeirão Preto|estágio administrativo": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Ribeirão Preto|programa de estágio": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Ribeirão Preto|trainee": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Ribeirão Preto|auxiliar administrativo": {
+  "total": 11,
+  "pag1_na_cidade": 11,
+  "pag1": 11
+ },
+ "Ribeirão Preto|assistente administrativo": {
+  "total": 9,
+  "pag1_na_cidade": 9,
+  "pag1": 9
+ },
+ "Ribeirão Preto|analista administrativo": {
+  "total": 5,
+  "pag1_na_cidade": 5,
+  "pag1": 5
+ },
+ "Ribeirão Preto|assistente financeiro": {
+  "total": 3,
+  "pag1_na_cidade": 3,
+  "pag1": 3
+ },
+ "Ribeirão Preto|analista financeiro": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Ribeirão Preto|analista de planejamento": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Ribeirão Preto|estágio dados": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Ribeirão Preto|analista de logística": {
+  "total": 2,
+  "pag1_na_cidade": 2,
+  "pag1": 2
+ },
+ "São Paulo|estágio administração": {
+  "total": 13,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|estágio administrativo": {
+  "total": 10,
+  "pag1_na_cidade": 10,
+  "pag1": 10
+ },
+ "São Paulo|programa de estágio": {
+  "total": 44,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|trainee": {
+  "total": 24,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|auxiliar administrativo": {
+  "total": 100,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|assistente administrativo": {
+  "total": 100,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|analista administrativo": {
+  "total": 60,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|assistente financeiro": {
+  "total": 24,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|analista financeiro": {
+  "total": 79,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|analista de planejamento": {
+  "total": 94,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|estágio dados": {
+  "total": 5,
+  "pag1_na_cidade": 5,
+  "pag1": 5
+ },
+ "São Paulo|analista de logística": {
+  "total": 18,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ }
+}

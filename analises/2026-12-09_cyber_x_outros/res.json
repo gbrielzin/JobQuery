@@ -1,0 +1,250 @@
+{
+ "parte1": {
+  "Brasil|estágio segurança da informação": {
+   "total": 0,
+   "pag1_ok": 0,
+   "pag1": 0
+  },
+  "SP|estágio segurança da informação": {
+   "total": 0,
+   "pag1_ok": 0,
+   "pag1": 0
+  },
+  "Brasil|analista de segurança da informação júnior": {
+   "total": 3,
+   "pag1_ok": 3,
+   "pag1": 3
+  },
+  "SP|analista de segurança da informação júnior": {
+   "total": 2,
+   "pag1_ok": 2,
+   "pag1": 2
+  },
+  "Brasil|cibersegurança": {
+   "total": 13,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "SP|cibersegurança": {
+   "total": 7,
+   "pag1_ok": 7,
+   "pag1": 7
+  },
+  "Brasil|estágio TI": {
+   "total": 20,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "SP|estágio TI": {
+   "total": 4,
+   "pag1_ok": 4,
+   "pag1": 4
+  },
+  "Brasil|suporte técnico": {
+   "total": 100,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "SP|suporte técnico": {
+   "total": 29,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "Brasil|desenvolvedor júnior": {
+   "total": 10,
+   "pag1_ok": 10,
+   "pag1": 10
+  },
+  "SP|desenvolvedor júnior": {
+   "total": 0,
+   "pag1_ok": 0,
+   "pag1": 0
+  },
+  "Brasil|estágio dados": {
+   "total": 12,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "SP|estágio dados": {
+   "total": 5,
+   "pag1_ok": 5,
+   "pag1": 5
+  },
+  "Brasil|analista de dados júnior": {
+   "total": 3,
+   "pag1_ok": 3,
+   "pag1": 3
+  },
+  "SP|analista de dados júnior": {
+   "total": 0,
+   "pag1_ok": 0,
+   "pag1": 0
+  },
+  "Brasil|estágio administração": {
+   "total": 38,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "SP|estágio administração": {
+   "total": 13,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "Brasil|assistente administrativo": {
+   "total": 100,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "SP|assistente administrativo": {
+   "total": 100,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "Brasil|estágio engenharia de produção": {
+   "total": 10,
+   "pag1_ok": 10,
+   "pag1": 10
+  },
+  "SP|estágio engenharia de produção": {
+   "total": 3,
+   "pag1_ok": 3,
+   "pag1": 3
+  },
+  "Brasil|analista de PCP": {
+   "total": 31,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "SP|analista de PCP": {
+   "total": 3,
+   "pag1_ok": 3,
+   "pag1": 3
+  },
+  "Brasil|estágio financeiro": {
+   "total": 27,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "SP|estágio financeiro": {
+   "total": 9,
+   "pag1_ok": 9,
+   "pag1": 9
+  },
+  "Brasil|estágio logística": {
+   "total": 14,
+   "pag1_ok": 12,
+   "pag1": 12
+  },
+  "SP|estágio logística": {
+   "total": 1,
+   "pag1_ok": 1,
+   "pag1": 1
+  }
+ },
+ "parte2": {
+  "seguranca": {
+   "total_busca": 92,
+   "titulos_no_assunto": 59,
+   "estagio": 4,
+   "junior": 6,
+   "senior": 33,
+   "pleno": 10,
+   "sem_nivel": 6,
+   "exemplos": [
+    "analista de segurança da informação - júnior",
+    "head de segurança da informação ",
+    "professor auxiliar i - introducao a segurança da informação - estácio vitória",
+    "20257-especialista seguranca da informacao",
+    "especialista de segurança da informação",
+    "especialista de segurança da informação ",
+    "head de segurança da informação",
+    "analista de segurança da informação pleno",
+    "banco de talentos - analista de segurança da informação",
+    "analista de segurança da informação (cyber & dados) sênior",
+    "analista de segurança da informação",
+    "analista de segurança da informação sr",
+    "analista segurança da informação sr",
+    "jovem aprendiz em segurança da informação",
+    "especialista em segurança da informação (grc) | track&field | são paulo "
+   ]
+  },
+  "dados": {
+   "total_busca": 100,
+   "titulos_no_assunto": 60,
+   "estagio": 0,
+   "junior": 5,
+   "senior": 28,
+   "pleno": 10,
+   "sem_nivel": 17,
+   "exemplos": [
+    "analista de dados e crm pleno - belo horizonte/mg",
+    "analista sênior de dados & performance ",
+    "power bi analista de dados | senior (remoto)",
+    "analista de dados pleno",
+    "analista iii de dados e transformação digital - fp&a",
+    "analista de dados de ti pleno",
+    "analista de dados",
+    "analista de dados sr (bi)",
+    "analista de dados pleno | caieiras/sp",
+    "analista de banco de dados pleno (dba cloud & infraestrutura)",
+    "analista de dados    ",
+    "analista de dados pleno ",
+    "analista de dados sênior - amd gsc (automotive global support centre)",
+    "analista de rh | dados e automação",
+    "analista de dados tributario senior | hibrido - belo horizonte"
+   ]
+  },
+  "desenvolvimento": {
+   "total_busca": 100,
+   "titulos_no_assunto": 60,
+   "estagio": 1,
+   "junior": 1,
+   "senior": 34,
+   "pleno": 13,
+   "sem_nivel": 11,
+   "exemplos": [
+    "desenvolvedor backend i - barueri/sp",
+    "desenvolvedor (a)",
+    "analista desenvolvedor pleno ",
+    "desenvolvedor sap full stack / integrações sênior ",
+    "estágio - desenvolvedor front end - dez/26",
+    "desenvolvedor (a)  front-end pleno",
+    "desenvolvedor backend sênior - nodejs/java/python",
+    "pessoa desenvolvedora backend c# especialista i (tech demanda e operações)",
+    "desenvolvedor(a) protheus pleno · advpl/tlpp",
+    "desenvolvedor web pl",
+    "desenvolvedor back-end ",
+    "pessoa desenvolvedora pleno",
+    "pessoa desenvolvedora fullstack java/kotlin e react - especialista i",
+    "analista desenvolvedor devops/sre sr",
+    "20596-analista desenvolvedor sr"
+   ]
+  },
+  "administrativo": {
+   "total_busca": 100,
+   "titulos_no_assunto": 60,
+   "estagio": 13,
+   "junior": 35,
+   "senior": 3,
+   "pleno": 2,
+   "sem_nivel": 7,
+   "exemplos": [
+    "assistente administrativo de rh - itajaí/sc",
+    "gerente serviços administrativos pl - facilities| itapevi ",
+    "assistente administrativo i",
+    "auxiliar administrativo - aprendiz ",
+    "3950 - analista jurídico - sede administrativa - goiânia/go",
+    "auxiliar administrativo aprendiz - rh",
+    "gerente de operações trainee - sede administrativa - santana/ap ",
+    "jovem aprendiz administrativo",
+    "auxiliar administrativo aprendiz",
+    "pessoa analista administrativo jr - salvador ba (vaga exclusiva para pessoa com deficiência - pcd)",
+    "jovem aprendiz administrativo",
+    "analista administrativo financeiro  | unicred integração - caxias do sul/rs ",
+    "analista administrativo financeiro",
+    "assistente administrativo i - preferencialmente pcd  ",
+    "assistente administrativo - geração termelétrica (ute) - matriz (rio de janeiro)"
+   ]
+  }
+ }
+}

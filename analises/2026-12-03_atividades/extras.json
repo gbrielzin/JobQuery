@@ -1,0 +1,33 @@
+[
+ {"empresa":"FullStack","cargo":"Junior Forward Deployed AI Engineer (Application Eng. e AI/ML & Data Track)","trilha":"IA/FDE","status":"Enviadas 02–03/12","link":"https://www.linkedin.com/jobs/view/4493231085/",
+  "atividades":[
+   ["Reformular o pedido e decompor o problema: resultado → processo → decisões → dados → sistemas, antes de escolher tecnologia","Levantar necessidade e acompanhar projeto com a área de negócio"],
+   ["Escolher a intervenção certa: simplificar, software tradicional, automação, LLM, RAG ou agente","IA aplicada (LLM, agentes, prompt)"],
+   ["Contribuir na arquitetura: orquestração, contexto e retrieval, integração de ferramentas e MCP, guardrails, humano no loop","Integrar sistemas e APIs"],
+   ["Construir agentes, automações em várias etapas, ferramentas internas e camadas de integração","Automatizar rotina e processo"],
+   ["Contribuir no CI/CD do que constrói: build, teste, release","Infra, deploy e segurança"],
+   ["Preparar e apresentar decisões para CTO e liderança, quantificando impacto (tempo de ciclo, custo por transação)","Relatórios, painéis e indicadores"]],
+  "requisitos":"~1 ano de desenvolvimento (projetos contam); Python, TypeScript, .NET ou Java; inglês forte",
+  "diferenciais":"evals e testes de IA no CI; portfólio no GitHub ou hackathon; análise de processo e automação de fluxo; apresentar demos"},
+ {"empresa":"EY","cargo":"Engenheiro(a) de IA Pleno (Vitória)","trilha":"IA/FDE","status":"Pendente (login dele)","link":"https://www.linkedin.com/jobs/view/4491455528/",
+  "atividades":[
+   ["Construir arquiteturas RAG ponta a ponta (ingestão, embeddings, retrieval, geração), busca híbrida e reranking","IA aplicada (LLM, agentes, prompt)"],
+   ["Implementar agentes com tool/function calling e MCP","Integrar sistemas e APIs"],
+   ["Implementar e manter pipelines de avaliação (evals)","Investigar desvio, divergência e causa raiz"],
+   ["Prompt engineering e versionamento de prompts","IA aplicada (LLM, agentes, prompt)"],
+   ["Aplicar guardrails e Responsible AI","Infra, deploy e segurança"],
+   ["Monitorar custo, latência e qualidade em produção","Relatórios, painéis e indicadores"],
+   ["Participar de code reviews","Mapear e documentar processo / melhoria contínua"]],
+  "requisitos":"graduação completa; Python (async, typing), FastAPI, LangChain/LlamaIndex, vector DB, cloud, Docker, Git, CI/CD",
+  "diferenciais":"multiagente; RAGAS/DeepEval; LangSmith/Langfuse; modelos abertos; inglês"},
+ {"empresa":"iFood","cargo":"Analista Jr Operações e Negócios (Logística Restaurante)","trilha":"Operações + dados","status":"Enviada 02/12","link":"https://www.linkedin.com/jobs/view/4495831750/",
+  "atividades":[
+   ["Acompanhar a operação das carteiras com dados corretos e no prazo, sinalizando desvios antes de afetar parceiros","Investigar desvio, divergência e causa raiz"],
+   ["Monitorar carteiras, manter a Torre de Controle e relatórios atualizados e escalar desvios","Relatórios, painéis e indicadores"],
+   ["Rodar consultas em Databricks e SQL para extrair, validar e cruzar dados","Extrair, cruzar e validar dados (SQL)"],
+   ["Investigar causas raiz de desvios e propor ações corretivas com responsáveis e prazos","Investigar desvio, divergência e causa raiz"],
+   ["Construir e manter dashboards e reports para decisão e o RMR mensal","Relatórios, painéis e indicadores"],
+   ["Automatizar análises e processos com SQL e scripts e criar alertas acionáveis","Automatizar rotina e processo"]],
+  "requisitos":"perfil operacional + analítico; organização; comunicação com stakeholders",
+  "diferenciais":"vivência em operações/logística; Databricks/BigQuery; Python; IA generativa"}
+]

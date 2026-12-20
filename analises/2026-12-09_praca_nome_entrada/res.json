@@ -1,0 +1,407 @@
+{
+ "São Paulo|estágio administração": {
+  "total": 13,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|programa de estágio": {
+  "total": 44,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|trainee": {
+  "total": 24,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|estágio financeiro": {
+  "total": 9,
+  "pag1_na_cidade": 9,
+  "pag1": 9
+ },
+ "São Paulo|analista júnior": {
+  "total": 100,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|assistente financeiro": {
+  "total": 24,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "São Paulo|analista administrativo júnior": {
+  "total": 8,
+  "pag1_na_cidade": 8,
+  "pag1": 8
+ },
+ "São Paulo|analista financeiro júnior": {
+  "total": 6,
+  "pag1_na_cidade": 6,
+  "pag1": 6
+ },
+ "São Paulo|analista de planejamento júnior": {
+  "total": 4,
+  "pag1_na_cidade": 4,
+  "pag1": 4
+ },
+ "Belo Horizonte|estágio administração": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Belo Horizonte|programa de estágio": {
+  "total": 3,
+  "pag1_na_cidade": 3,
+  "pag1": 3
+ },
+ "Belo Horizonte|trainee": {
+  "total": 3,
+  "pag1_na_cidade": 3,
+  "pag1": 3
+ },
+ "Belo Horizonte|estágio financeiro": {
+  "total": 3,
+  "pag1_na_cidade": 3,
+  "pag1": 3
+ },
+ "Belo Horizonte|analista júnior": {
+  "total": 19,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "Belo Horizonte|assistente financeiro": {
+  "total": 10,
+  "pag1_na_cidade": 10,
+  "pag1": 10
+ },
+ "Belo Horizonte|analista administrativo júnior": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Belo Horizonte|analista financeiro júnior": {
+  "total": 2,
+  "pag1_na_cidade": 2,
+  "pag1": 2
+ },
+ "Belo Horizonte|analista de planejamento júnior": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Rio de Janeiro|estágio administração": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Rio de Janeiro|programa de estágio": {
+  "total": 9,
+  "pag1_na_cidade": 9,
+  "pag1": 9
+ },
+ "Rio de Janeiro|trainee": {
+  "total": 7,
+  "pag1_na_cidade": 7,
+  "pag1": 7
+ },
+ "Rio de Janeiro|estágio financeiro": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Rio de Janeiro|analista júnior": {
+  "total": 19,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "Rio de Janeiro|assistente financeiro": {
+  "total": 9,
+  "pag1_na_cidade": 9,
+  "pag1": 9
+ },
+ "Rio de Janeiro|analista administrativo júnior": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Rio de Janeiro|analista financeiro júnior": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Rio de Janeiro|analista de planejamento júnior": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Niterói|estágio administração": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Niterói|programa de estágio": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Niterói|trainee": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Niterói|estágio financeiro": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Niterói|analista júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Niterói|assistente financeiro": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Niterói|analista administrativo júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Niterói|analista financeiro júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Niterói|analista de planejamento júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Curitiba|estágio administração": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Curitiba|programa de estágio": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Curitiba|trainee": {
+  "total": 11,
+  "pag1_na_cidade": 11,
+  "pag1": 11
+ },
+ "Curitiba|estágio financeiro": {
+  "total": 2,
+  "pag1_na_cidade": 2,
+  "pag1": 2
+ },
+ "Curitiba|analista júnior": {
+  "total": 6,
+  "pag1_na_cidade": 6,
+  "pag1": 6
+ },
+ "Curitiba|assistente financeiro": {
+  "total": 7,
+  "pag1_na_cidade": 7,
+  "pag1": 7
+ },
+ "Curitiba|analista administrativo júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Curitiba|analista financeiro júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Curitiba|analista de planejamento júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Porto Alegre|estágio administração": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Porto Alegre|programa de estágio": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Porto Alegre|trainee": {
+  "total": 12,
+  "pag1_na_cidade": 12,
+  "pag1": 12
+ },
+ "Porto Alegre|estágio financeiro": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Porto Alegre|analista júnior": {
+  "total": 6,
+  "pag1_na_cidade": 6,
+  "pag1": 6
+ },
+ "Porto Alegre|assistente financeiro": {
+  "total": 5,
+  "pag1_na_cidade": 5,
+  "pag1": 5
+ },
+ "Porto Alegre|analista administrativo júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Porto Alegre|analista financeiro júnior": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Porto Alegre|analista de planejamento júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Florianópolis|estágio administração": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Florianópolis|programa de estágio": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Florianópolis|trainee": {
+  "total": 2,
+  "pag1_na_cidade": 2,
+  "pag1": 2
+ },
+ "Florianópolis|estágio financeiro": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Florianópolis|analista júnior": {
+  "total": 3,
+  "pag1_na_cidade": 3,
+  "pag1": 3
+ },
+ "Florianópolis|assistente financeiro": {
+  "total": 3,
+  "pag1_na_cidade": 3,
+  "pag1": 3
+ },
+ "Florianópolis|analista administrativo júnior": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Florianópolis|analista financeiro júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Florianópolis|analista de planejamento júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Sorocaba|estágio administração": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Sorocaba|programa de estágio": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Sorocaba|trainee": {
+  "total": 2,
+  "pag1_na_cidade": 2,
+  "pag1": 2
+ },
+ "Sorocaba|estágio financeiro": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Sorocaba|analista júnior": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Sorocaba|assistente financeiro": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Sorocaba|analista administrativo júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Sorocaba|analista financeiro júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Sorocaba|analista de planejamento júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Osasco|estágio administração": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Osasco|programa de estágio": {
+  "total": 1,
+  "pag1_na_cidade": 1,
+  "pag1": 1
+ },
+ "Osasco|trainee": {
+  "total": 2,
+  "pag1_na_cidade": 2,
+  "pag1": 2
+ },
+ "Osasco|estágio financeiro": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Osasco|analista júnior": {
+  "total": 2,
+  "pag1_na_cidade": 2,
+  "pag1": 2
+ },
+ "Osasco|assistente financeiro": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Osasco|analista administrativo júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Osasco|analista financeiro júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ },
+ "Osasco|analista de planejamento júnior": {
+  "total": 0,
+  "pag1_na_cidade": 0,
+  "pag1": 0
+ }
+}

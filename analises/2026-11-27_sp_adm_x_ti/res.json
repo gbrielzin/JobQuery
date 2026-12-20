@@ -1,0 +1,494 @@
+{
+ "Estágio TI": {
+  "n": 22,
+  "exp": 0,
+  "so_medio": 0,
+  "sup": 20,
+  "cti": 14,
+  "cneg": 6,
+  "ing": 9,
+  "sql": 2,
+  "py": 2,
+  "pbi": 1,
+  "xl": 2,
+  "rh": 6,
+  "nsal": 1,
+  "med": 1500.0,
+  "cidades": [
+   [
+    "São Paulo",
+    11
+   ],
+   [
+    "Campinas",
+    3
+   ],
+   [
+    "Sorocaba",
+    2
+   ],
+   [
+    "São Bernardo do Campo",
+    2
+   ]
+  ],
+  "empresas": [
+   [
+    "Oportunidades de Estágio VINCI Energies",
+    2
+   ],
+   [
+    "Agis Distribuição",
+    1
+   ],
+   [
+    "Net Turbo Telecom",
+    1
+   ],
+   [
+    "TozziniFreire Advogados",
+    1
+   ],
+   [
+    "Ecogen Brasil",
+    1
+   ],
+   [
+    "Gertec Brasil",
+    1
+   ]
+  ]
+ },
+ "Estágio dados": {
+  "n": 7,
+  "exp": 1,
+  "so_medio": 0,
+  "sup": 6,
+  "cti": 6,
+  "cneg": 5,
+  "ing": 2,
+  "sql": 6,
+  "py": 5,
+  "pbi": 3,
+  "xl": 1,
+  "rh": 3,
+  "nsal": 0,
+  "med": null,
+  "cidades": [
+   [
+    "São Paulo",
+    6
+   ],
+   [
+    "Campinas",
+    1
+   ]
+  ],
+  "empresas": [
+   [
+    "NCS",
+    2
+   ],
+   [
+    "Programa de Estágio 2027 - Grupo Solví",
+    1
+   ],
+   [
+    "Instituto de Pesquisas ELDORADO",
+    1
+   ],
+   [
+    "AlmapBBDO",
+    1
+   ],
+   [
+    "Comgás",
+    1
+   ],
+   [
+    "v(dev)",
+    1
+   ]
+  ]
+ },
+ "Júnior TI": {
+  "n": 3,
+  "exp": 0,
+  "so_medio": 0,
+  "sup": 2,
+  "cti": 1,
+  "cneg": 2,
+  "ing": 0,
+  "sql": 3,
+  "py": 1,
+  "pbi": 0,
+  "xl": 0,
+  "rh": 2,
+  "nsal": 0,
+  "med": null,
+  "cidades": [
+   [
+    "Jundiaí",
+    1
+   ],
+   [
+    "São Paulo",
+    1
+   ],
+   [
+    "Osasco",
+    1
+   ]
+  ],
+  "empresas": [
+   [
+    "CS Academy",
+    1
+   ],
+   [
+    "Brasilprev",
+    1
+   ],
+   [
+    "Grupo Universal Soluções Automotivas",
+    1
+   ]
+  ]
+ },
+ "Júnior dados": {
+  "n": 2,
+  "exp": 1,
+  "so_medio": 0,
+  "sup": 1,
+  "cti": 1,
+  "cneg": 1,
+  "ing": 0,
+  "sql": 0,
+  "py": 1,
+  "pbi": 1,
+  "xl": 2,
+  "rh": 1,
+  "nsal": 1,
+  "med": 2500.0,
+  "cidades": [
+   [
+    "Ribeirão Preto",
+    1
+   ],
+   [
+    "São Paulo",
+    1
+   ]
+  ],
+  "empresas": [
+   [
+    "Finx",
+    1
+   ],
+   [
+    "Vagas Banco Sofisa",
+    1
+   ]
+  ]
+ },
+ "Suporte TI": {
+  "n": 68,
+  "exp": 17,
+  "so_medio": 12,
+  "sup": 35,
+  "cti": 30,
+  "cneg": 11,
+  "ing": 6,
+  "sql": 2,
+  "py": 1,
+  "pbi": 3,
+  "xl": 1,
+  "rh": 6,
+  "nsal": 10,
+  "med": 1621.0,
+  "cidades": [
+   [
+    "São Paulo",
+    34
+   ],
+   [
+    "Guarulhos",
+    6
+   ],
+   [
+    "Barueri",
+    5
+   ],
+   [
+    "Campinas",
+    4
+   ]
+  ],
+  "empresas": [
+   [
+    "Quality Digital",
+    9
+   ],
+   [
+    "Atento Brasil",
+    5
+   ],
+   [
+    "Stefanini Group",
+    4
+   ],
+   [
+    "Atento Acredita do Primeiro Passo",
+    4
+   ],
+   [
+    "IT Universe",
+    4
+   ],
+   [
+    "Globalweb",
+    3
+   ]
+  ]
+ },
+ "Estágio adm": {
+  "n": 17,
+  "exp": 1,
+  "so_medio": 0,
+  "sup": 9,
+  "cti": 1,
+  "cneg": 13,
+  "ing": 0,
+  "sql": 0,
+  "py": 0,
+  "pbi": 0,
+  "xl": 0,
+  "rh": 2,
+  "nsal": 1,
+  "med": 1100.0,
+  "cidades": [
+   [
+    "São Paulo",
+    10
+   ],
+   [
+    "Indaiatuba",
+    1
+   ],
+   [
+    "Bragança Paulista",
+    1
+   ],
+   [
+    "Santos",
+    1
+   ]
+  ],
+  "empresas": [
+   [
+    "WeVets",
+    4
+   ],
+   [
+    "Nube - Vagas",
+    2
+   ],
+   [
+    "Grupo Moura",
+    1
+   ],
+   [
+    "Energisa Estágio",
+    1
+   ],
+   [
+    "Centro Educacional Objetivo Baixada Santista",
+    1
+   ],
+   [
+    "GrupoVillela | Gestão de Carreiras",
+    1
+   ]
+  ]
+ },
+ "Aux/assist adm": {
+  "n": 215,
+  "exp": 38,
+  "so_medio": 88,
+  "sup": 110,
+  "cti": 2,
+  "cneg": 80,
+  "ing": 1,
+  "sql": 1,
+  "py": 1,
+  "pbi": 6,
+  "xl": 12,
+  "rh": 17,
+  "nsal": 10,
+  "med": 2050.0,
+  "cidades": [
+   [
+    "São Paulo",
+    113
+   ],
+   [
+    "Ribeirão Preto",
+    13
+   ],
+   [
+    "Campinas",
+    10
+   ],
+   [
+    "Sorocaba",
+    6
+   ]
+  ],
+  "empresas": [
+   [
+    "Seconci-SP",
+    12
+   ],
+   [
+    "Rede D'Or",
+    8
+   ],
+   [
+    "Instituto de Responsabilidade Social Sírio-Libanês",
+    7
+   ],
+   [
+    "Automob",
+    7
+   ],
+   [
+    "Localiza&Co",
+    5
+   ],
+   [
+    "São Lucas Hospital",
+    4
+   ]
+  ]
+ },
+ "Analista adm": {
+  "n": 108,
+  "exp": 31,
+  "so_medio": 7,
+  "sup": 91,
+  "cti": 5,
+  "cneg": 86,
+  "ing": 6,
+  "sql": 1,
+  "py": 0,
+  "pbi": 14,
+  "xl": 27,
+  "rh": 19,
+  "nsal": 2,
+  "med": 4400.0,
+  "cidades": [
+   [
+    "São Paulo",
+    59
+   ],
+   [
+    "Campinas",
+    10
+   ],
+   [
+    "Guarulhos",
+    4
+   ],
+   [
+    "Sumaré",
+    4
+   ]
+  ],
+  "empresas": [
+   [
+    "Confidencial",
+    7
+   ],
+   [
+    "BRN Construtora",
+    5
+   ],
+   [
+    "SPDM/PAIS",
+    5
+   ],
+   [
+    "Praxian Business & Marketing Specialists",
+    5
+   ],
+   [
+    "SANY do Brasil",
+    4
+   ],
+   [
+    "🚀 A seleção já está rolando na Track&Field! Vem com a gente?",
+    3
+   ]
+  ]
+ },
+ "Analista negócios+dados": {
+  "n": 348,
+  "exp": 107,
+  "so_medio": 1,
+  "sup": 268,
+  "cti": 22,
+  "cneg": 259,
+  "ing": 62,
+  "sql": 71,
+  "py": 34,
+  "pbi": 141,
+  "xl": 114,
+  "rh": 131,
+  "nsal": 8,
+  "med": 2850.0,
+  "cidades": [
+   [
+    "São Paulo",
+    226
+   ],
+   [
+    "Barueri",
+    18
+   ],
+   [
+    "Campinas",
+    14
+   ],
+   [
+    "Mogi das Cruzes",
+    10
+   ]
+  ],
+  "empresas": [
+   [
+    "Confidencial",
+    10
+   ],
+   [
+    "GOL Linhas Aéreas",
+    7
+   ],
+   [
+    "Assaí Atacadista - O atacadista com 50 anos de tradição! #VemserAssaí",
+    7
+   ],
+   [
+    "Cogna Educação",
+    6
+   ],
+   [
+    "Hypera Pharma",
+    6
+   ],
+   [
+    "BRN Construtora",
+    5
+   ]
+  ]
+ }
+}
