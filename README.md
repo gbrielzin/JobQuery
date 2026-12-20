@@ -27,3 +27,16 @@ Busca de emprego pausada até 18/01/2027 (decisão de 18/12). O inbox continua r
 
 ## Fora do git (dado pessoal ou de terceiros)
 E-mails de recrutadores (`inbox/dados/`), o banco de vagas (`radar/dados/`), a planilha de candidaturas (fica no Gabriel_SA) e os perfis/relatos brutos do estudo de stack.
+
+## Antes × depois da coleta (medido em 20/12/2026, varredura do ES ainda rodando)
+Para juntar ~1.250 vagas únicas:
+
+| | Antes (radar por palavra-chave, 24–26/11) | Depois (varredura por estado + bola de neve) | Mudança |
+|---|---|---|---|
+| Tempo | 89,7 min | 25,9 min | **−71%** |
+| Pedidos ao portal | 1.150 | 542 | **−53%** |
+| Vagas únicas por pedido | 1,10 | 2,30 | **+109%** |
+| Vagas repetidas no que chega | 90% | 67% | −23 pontos |
+| Erros | 0 | 0 | = |
+
+Cuidado ao contar: mudaram duas coisas ao mesmo tempo. A **pausa** caiu de 3–6 s para 2 s (explica a maior parte dos +63% de pedidos por minuto) e o **método** mudou (explica os +109% de vagas por pedido). O escopo também é outro (antes: palavras de dados/TI no Brasil; depois: todas as áreas no ES).
