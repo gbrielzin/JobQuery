@@ -50,6 +50,92 @@ Os números estão em `README.md` (o antes, em Python) e em `jvm/resultados_carg
 - Em 10 mil eventos, as duas versões empatam. A troca só se paga com volume.
 - A latência subiu no teste grande porque o produtor era mais rápido que o consumidor: virou fila. O próximo passo é mais partições e mais consumidores, e depois levar para a AWS.
 
+## Pitch longo: a história completa (para ensaiar e ter de onde puxar)
+Regra: se esquecer uma parte, pule para o próximo capítulo. Cada capítulo funciona sozinho.
+
+### 1. De onde veio o problema
+Eu trabalho como garçom freelancer em eventos e, em paralelo, procuro uma vaga em tecnologia. Me candidatei a 207 vagas. Em 71% delas eu nunca recebi resposta. Eu passava horas lendo vaga por vaga, copiando para planilha, e não sabia nem dizer quantas vagas existiam de verdade.
+Então pensei: se eu tratar a minha busca de emprego como um problema de dados, eu paro de chutar.
+
+### 2. O primeiro coletor e a primeira surpresa
+Escrevi um coletor em Python para o portal da Gupy, que é onde muitas empresas publicam vagas.
+Quando olhei os números, levei um susto: o coletor tinha lido 13.174 vagas, mas só 1.264 eram diferentes. 90% era a mesma vaga aparecendo de novo em buscas diferentes.
+Era como um garçom anotando o mesmo pedido dez vezes porque cada pessoa da mesa repetiu.
+
+### 3. Idempotência: o conceito do Pix
+A solução tem um nome difícil e uma ideia simples: idempotência. Rodar a mesma operação duas vezes dá o mesmo resultado que rodar uma vez.
+É o que o Pix faz: se você aperta "pagar" duas vezes porque a internet travou, ele não cobra duas vezes.
+No meu caso, usei o ID da vaga como chave natural e o upsert: se a vaga é nova, grava; se já existe, só atualiza. Resultado: zero duplicados, não importa quantas vezes o coletor rode.
+E eu provei isso com testes automatizados: o mesmo dado entrando duas vezes tem que virar uma linha só.
+
+### 4. Mais rápido e mais educado com o site
+O portal só devolve 100 vagas por busca. Então eu mudei a estratégia: filtro por estado, e quando a busca enche, divido por cidade. E uma "bola de neve": as palavras dos títulos das vagas viram novas buscas.
+Para juntar o mesmo volume, cerca de 1.250 vagas, o tempo caiu de 89,7 para 25,9 minutos, menos 71%. E os pedidos ao site caíram de 1.150 para 542, menos 53%.
+Zero erros, porque o coletor faz uma pausa entre pedidos e tem um disjuntor: se der 5 erros seguidos, ele para sozinho em vez de ficar martelando o site.
+Uma curiosidade: no Espírito Santo, nos últimos 200 pedidos, só 13 vagas eram novas. Ou seja, eu tinha chegado perto do total de vagas do estado, em torno de 1.300.
+
+### 5. A pergunta que mudou o projeto: por que banco usa Java?
+Eu quero trabalhar em banco ou fintech. E eu nunca tinha entendido por que quase toda vaga de backend de banco pede Java. Eu achava que era só código legado.
+Pesquisei. Em parte é legado: os bancos se informatizaram com COBOL, e o Java virou padrão nas grandes empresas nos anos 2000. Mas bancos novos, como o C6, também escolhem a JVM, com Kotlin. Então tinha motivo técnico.
+Três motivos: tipagem estática, que pega o erro antes de rodar; paralelismo de verdade; e um ecossistema maduro, como o Spring.
+Em vez de só ler sobre isso, eu decidi refazer o meu projeto na stack deles e medir.
+
+### 6. A nova arquitetura
+Separei o script em duas partes que conversam por eventos:
+- Um coletor em Kotlin, com Spring Boot. Ele guarda a vaga crua no Postgres, na camada bronze, e publica um evento no Kafka só quando a vaga é nova ou mudou.
+- Um processador em Java, também com Spring Boot. Ele lê os eventos com 3 consumidores em paralelo, limpa os dados e grava na camada prata, sem duplicar.
+- Por cima, uma API REST com login por token JWT, para consultar estatísticas por cidade e por modelo de trabalho.
+Para explicar o Kafka eu uso o exemplo do restaurante: o garçom não leva o pedido até o cozinheiro e fica esperando. Ele pendura a comanda no trilho. A cozinha pega quando pode. Se entrar mais gente na cozinha, sai mais rápido. E a comanda fica registrada: dá para refazer o pedido depois.
+
+### 7. O teste de carga
+Eu não tenho milhões de usuários, então fiz o que as empresas fazem antes de colocar sistema no ar: teste de carga.
+Gerei 1 milhão de eventos sintéticos a partir das vagas reais, com 10% de duplicados de propósito, para testar a idempotência sob pressão.
+Python com SQLite: 197 segundos. Kotlin, Kafka, Java e Postgres: 53 segundos. Menos 73% de tempo, mais de 4 vezes a vazão. Duplicados gravados: zero, nos dois.
+
+### 7b. E quando o volume cresce? (5 e 10 milhões)
+Fui além: 5 e 10 milhões de eventos, com o computador dedicado ao teste.
+- 5 milhões: Python 778 s, JVM 484 s (menos 38%).
+- 10 milhões: Python 1.610 s, JVM 1.289 s (menos 20%). Mais de 1 milhão de duplicados enviados de propósito. Gravados: zero.
+A vantagem encolheu com a escala: o Python ficou estável em ~6 mil eventos por segundo, e a JVM caiu de 26 mil para 7,8 mil. Medi e descobri o porquê: o gargalo não era o Kafka nem o Java, era o upsert do Postgres, que fica mais caro conforme a tabela e o índice crescem. O próximo passo seria particionar a tabela ou gravar em lotes maiores.
+Lição: o número de 1 milhão era verdadeiro, mas não contava a história inteira. Teste de carga serve para achar onde o sistema dobra.
+
+### 8. O replay: a prova de ponta a ponta
+O Kafka guarda o histórico de eventos. O SQS da AWS, por exemplo, apaga a mensagem depois de lida.
+Então eu voltei o "marcador de leitura" do Kafka para o começo e reprocessei tudo: 1,2 milhão de eventos. Linhas novas gravadas: zero. Isso prova que o sistema inteiro é idempotente, não só uma parte.
+Na prática, isso serve para quando a regra de negócio muda: eu reprocesso o histórico com a regra nova, sem bagunçar os dados.
+
+### 9. O que eu aprendi com os números (honestidade técnica)
+Com 10 mil eventos, as duas versões empataram: cerca de 7 mil eventos por segundo cada uma. O Kafka tem um custo. Ele só se paga com volume. Para um sistema pequeno, eu não usaria.
+E o ganho de 4 vezes não quer dizer que Java é 4 vezes mais rápido que Python. Mudou a arquitetura toda: fila, paralelismo, Postgres. A JVM ajuda no paralelismo, mas a decisão principal foi desacoplar.
+No teste de 1 milhão, a latência subiu: metade dos eventos esperou mais de 15 segundos. Não era lentidão: o gerador produzia mais rápido do que o banco gravava, e formou fila. O próximo passo seria mais partições e mais consumidores.
+
+### 10. Medi antes de otimizar
+Meu notebook ficava sem memória nos testes. Medi peça por peça e ajustei: o Postgres caiu 43% de memória, o Kafka 13%.
+E a memória livre do Windows não mudou nada. O gargalo real era a máquina virtual do Docker, que sozinha segurava uns 3,5 GB e não devolvia.
+A lição: otimizar a peça errada não resolve. Primeiro achar o gargalo. Depois limitei a memória dessa máquina virtual na configuração do sistema.
+
+### 11. O bug que eu achei medindo
+Enquanto media o disco, vi que o volume do Kafka estava com zero bytes. Ele gravava numa pasta temporária do contêiner. Se o contêiner fosse recriado, o histórico sumia. E o histórico era justamente a vantagem que eu estava vendendo, o replay.
+Corrigi apontando os dados do Kafka para o volume, e conferi que ele sobrevive à recriação.
+A lição: a vantagem que você vende precisa ser testada.
+
+### 12. Qualidade e entrega
+34 testes automatizados: Python, Kotlin, Java e integração com Postgres, incluindo segurança: sem token, token vencido ou adulterado, a API recusa.
+CI no GitHub Actions: os testes rodam a cada envio, e passou de primeira.
+Usei IA como ferramenta para escrever código, mas tudo passa por checagem determinística: testes que dão sempre o mesmo resultado. A IA sugere; o teste aprova.
+
+### 13. A nuvem e a certificação
+A parte da AWS já está escrita como código, com AWS SAM: uma Lambda agendada pelo EventBridge, fila SQS com fila de falhas, bucket S3 para o bronze, alarme no CloudWatch avisando por e-mail, e permissões IAM só com o necessário.
+Uma escolha que vem da prova: a Lambda tem limite de 15 minutos, e um estado inteiro não cabe nisso. Por isso o trabalho é dividido em mensagens numa fila. O limite da ferramenta definiu a arquitetura.
+Estou estudando para a AWS Cloud Practitioner, e cada bloco da prova vira uma peça do projeto.
+
+### 14. Fechamento
+No fim, eu comecei querendo saber quantas vagas existiam, e terminei com um pipeline orientado a eventos, idempotente de ponta a ponta, testado com 1 milhão de eventos e pronto para subir na nuvem.
+O que mais me marcou não foi a ferramenta. Foi aprender a medir antes de afirmar, e a explicar por que eu escolhi cada coisa.
+
+**Se perguntarem "por que você?":** porque eu não só uso a ferramenta; eu sei quando ela compensa, meço o resultado e conto a verdade sobre o número.
+
+
 ## Mapa de impacto: onde cada fato vai
 Regra: um fato sozinho não impressiona; **fato + decisão + lição** cria o efeito halo (quem ouve conclui que você também é organizado, honesto e curioso, e não só técnico).
 
