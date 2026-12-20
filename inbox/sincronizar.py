@@ -1,7 +1,10 @@
 """Leva o que o n8n leu dos e-mails (dados/inbox_vagas.jsonl) pra planilha de candidaturas.
 
-- confirmação de inscrição -> linha nova (se a empresa+cargo ainda não estiver lá)
-- atualização (avançou, não avançou, teste...) -> troca o Status da linha mais recente daquela empresa
+- confirmação de inscrição -> linha nova (se a vaga ainda não estiver lá)
+- atualização (avançou, não avançou, teste...) -> troca o Status da linha daquela vaga
+Idempotente (20/12/2026): a vaga é achada primeiro pelo Link (o ID); sem link, por empresa+cargo;
+só em último caso pela linha mais recente da empresa. Rodar duas vezes não duplica nada.
+Status vem da lista fixa de status.py; o texto do e-mail vai para "Próximo passo".
 - alerta de vagas / outro -> ignora
 
 Uso:
@@ -17,11 +20,13 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
+from status import ABERTOS, categoria
+
 PASTA = Path(__file__).parent
 INBOX = PASTA / "dados" / "inbox_vagas.jsonl"
 PROCESSADOS = PASTA / "dados" / "processados.txt"
 PLANILHA = Path.home() / "Desktop" / "Gabriel_SA" / "Carreira" / "Vagas" / "candidaturas.xlsx"
-COL = {"data": 1, "empresa": 2, "cargo": 3, "site": 5, "link": 6, "status": 9, "dias": 10}
+COL = {"data": 1, "empresa": 2, "cargo": 3, "link": 4, "status": 5, "passo": 6}
 
 
 def normaliza(texto) -> str:
@@ -39,6 +44,28 @@ def linha_da_empresa(ws, empresa: str):
         if celula and (alvo in celula or celula in alvo):
             return r
     return None
+
+
+def acha_vaga(ws, e):
+    """Linha da vaga: 1) mesmo link; 2) mesma empresa + cargo; 3) None."""
+    link = str(e.get("link") or "").strip()
+    alvo_e, alvo_c = normaliza(e.get("empresa")), normaliza(e.get("cargo"))
+    for r in range(ws.max_row, 1, -1):
+        if link.startswith("http") and str(ws.cell(r, COL["link"]).value or "").strip() == link:
+            return r
+    if alvo_e and alvo_c:
+        for r in range(ws.max_row, 1, -1):
+            emp, car = normaliza(ws.cell(r, COL["empresa"]).value), normaliza(ws.cell(r, COL["cargo"]).value)
+            if emp and (alvo_e in emp or emp in alvo_e) and (alvo_c in car or car in alvo_c):
+                return r
+    return None
+
+
+def grava_status(ws, r, texto):
+    cat = categoria(texto)
+    ws.cell(r, COL["status"]).value = cat
+    ws.cell(r, COL["passo"]).value = texto if cat in ABERTOS else None
+    return cat
 
 
 def data_do_email(texto) -> datetime:
@@ -73,12 +100,13 @@ def main() -> None:
         if tipo not in ("confirmacao", "atualizacao") or not empresa:
             ignorados += 1
             continue
-        r = linha_da_empresa(ws, empresa)
-        if tipo == "atualizacao" and r:
-            print(f"ATUALIZA linha {r} ({ws.cell(r, COL['empresa']).value}): {status}")
-            ws.cell(r, COL["status"]).value = status
-            continue
-        if tipo == "confirmacao" and r and normaliza(e.get("cargo")) in normaliza(ws.cell(r, COL["cargo"]).value):
+        r = acha_vaga(ws, e)
+        if tipo == "atualizacao":
+            r = r or linha_da_empresa(ws, empresa)
+            if r:
+                print(f"ATUALIZA linha {r} ({ws.cell(r, COL['empresa']).value}): {grava_status(ws, r, status)} ({status})")
+                continue
+        if tipo == "confirmacao" and r:
             print(f"JÁ EXISTE linha {r} ({empresa} · {e.get('cargo')})")
             continue
         r = ws.max_row + 1
@@ -87,10 +115,9 @@ def main() -> None:
         ws.cell(r, COL["data"]).number_format = "dd/mm/yyyy"
         ws.cell(r, COL["empresa"]).value = empresa
         ws.cell(r, COL["cargo"]).value = e.get("cargo")
-        ws.cell(r, COL["site"]).value = f"e-mail: {e.get('remetente')}"
-        ws.cell(r, COL["link"]).value = e.get("link")
-        ws.cell(r, COL["status"]).value = status
-        ws.cell(r, COL["dias"]).value = f"=TODAY()-A{r}"
+        link = str(e.get("link") or "").strip()
+        ws.cell(r, COL["link"]).value = link if link.startswith("http") else None
+        grava_status(ws, r, status)
 
     print(f"\n{len(novos)} e-mails novos · {ignorados} ignorados (alerta/outro)")
     if not a.aplicar:
