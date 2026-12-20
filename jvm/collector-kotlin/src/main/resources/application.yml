@@ -1,0 +1,29 @@
+spring:
+  main.web-application-type: none
+  datasource:
+    url: jdbc:postgresql://localhost:5433/jobquery
+    username: jobquery
+    password: ${JOBQUERY_PG_PASSWORD:jobquery_local}
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: "1"
+      compression-type: lz4
+      batch-size: 131072
+      properties:
+        linger.ms: 10
+jobquery:
+  modo: seed            # seed | live | loadtest
+  topico: vagas.eventos
+  sqlite: ../../radar/dados/bronze_gupy.db
+  live:
+    estado: Espírito Santo
+    termos: analista,assistente,vendedor,auxiliar,desenvolvedor
+    max-pedidos: 15
+    pausa-ms: 2000
+    max-erros-seguidos: 5
+  carga:
+    eventos: 10000
+    duplicados: 0.10

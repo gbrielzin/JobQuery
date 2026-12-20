@@ -9,3 +9,8 @@ analises/2026-12-18_stack_backend/juniores/
 analises/2026-12-18_stack_backend/perfis_lidos.csv
 analises/2026-12-20_historico_candidaturas/
 .pytest_cache/
+jvm/**/build/
+jvm/.gradle/
+jvm/**/.gradle/
+jvm/.kotlin/
+jvm/**/.kotlin/

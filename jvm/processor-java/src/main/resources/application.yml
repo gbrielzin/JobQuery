@@ -1,0 +1,21 @@
+server.port: 8081
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/jobquery
+    username: jobquery
+    password: ${JOBQUERY_PG_PASSWORD:jobquery_local}
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: ${JOBQUERY_GRUPO:processor-prata}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      max-poll-records: 2000
+    listener:
+      type: batch
+      concurrency: 3
+management:
+  endpoints.web.exposure.include: health,metrics,prometheus
+  metrics.distribution.percentiles.jobquery.eventos.latencia: 0.5,0.95
+jobquery.topico: vagas.eventos
