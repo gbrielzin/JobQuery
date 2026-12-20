@@ -59,7 +59,7 @@ def jvm(n):
     api("/api/carga/zerar", "POST")
     antes = api("/api/carga/resumo")["linhas_sinteticas_na_prata"]
     t0 = time.time()
-    saida = subprocess.run(["java", "-Xmx256m", "-jar", str(JAR), "--jobquery.modo=loadtest", f"--jobquery.carga.eventos={n}"],
+    saida = subprocess.run(["java", *os.environ.get("JOBQUERY_GERADOR_OPTS", "-Xmx256m").split(), "-jar", str(JAR), "--jobquery.modo=loadtest", f"--jobquery.carga.eventos={n}"],
                            capture_output=True, text=True, cwd=JAR.parent.parent.parent).stdout
     linha = next(l for l in saida.splitlines() if l.startswith("CARGA"))
     info = dict(kv.split("=") for kv in linha.split()[1:])

@@ -97,6 +97,54 @@ Invoke-RestMethod http://localhost:8081/api/stats/por-cidade -Headers @{Authoriz
 Testes (`SegurancaApiTest`, 5): sem token → 401; login certo → token → 200; senha errada → 401; token vencido → 401; token adulterado → 401.
 As estatísticas ignoram as linhas sintéticas (coluna `sintetica`).
 
+## Memória (medido em 20/12/2026, notebook com 16 GB)
+
+**O problema:** no teste de 1 milhão de eventos a RAM livre do Windows chegou a ~0,1–0,3 GB. Para testar 5 ou 10 milhões, é preciso saber quem come a memória.
+
+### Medição: quem usa quanto (pico durante 1 milhão de eventos, amostra a cada ~3 s)
+
+| Peça | Antes dos ajustes | Depois dos ajustes | Mudança |
+|---|---|---|---|
+| **VM do Docker (vmmem/WSL)** | **3.924 MB** | **3.673 MB** | −6% |
+| Kafka (contêiner) | 549 MB | 476 MB | −13% |
+| PostgreSQL (contêiner) | 599 MB | 342 MB | **−43%** |
+| JVMs (processador + gerador) | 719 MB | 807 MB | +12% (ruído ou GC serial) |
+| RAM livre do Windows (mínimo) | 268 MB | 250 MB | **igual** |
+| Vazão | 24.868 eventos/s (46,6 s) | 19.658 eventos/s (58,3 s) | −21% |
+| Duplicados gravados | 0 | 0 | = |
+
+Detalhes: `resultados_carga.csv`, linhas "memória: antes/depois dos ajustes".
+
+**Leitura honesta:**
+- Os contêineres caíram de ~1.150 para ~820 MB (−29%), mas **a RAM livre do Windows não mudou**. O motivo: **a VM do Docker (WSL) é o maior consumidor (~3,7–3,9 GB) e não devolve memória ao Windows** quando os contêineres usam menos. Só ligar o Docker Desktop derrubou a RAM livre de 5,0 para 1,5 GB, antes de qualquer teste.
+- A vazão caiu 21%. Mudaram várias coisas de uma vez (heap do Kafka, limites dos contêineres, Postgres enxuto, GC serial no processador), então **não dá para dizer qual delas custou a vazão**. Foi uma rodada de cada lado; uma rodada não é amostra.
+
+### Ajustes aplicados (ficaram no `docker-compose.yml`)
+- Kafka: heap `-Xmx384m` → `-Xmx256m`, segmentos de 128 MB, `mem_limit: 640m`.
+- **Correção de bug:** `KAFKA_LOG_DIRS=/var/lib/kafka/data`. Antes, o Kafka gravava no `/tmp` do contêiner e o volume `kafka_data` ficava vazio (0 B): o histórico do tópico se perdia quando o contêiner era recriado.
+- Postgres: `shared_buffers=64MB`, `work_mem=4MB`, `max_connections=30`, `mem_limit: 384m`.
+- Opcional, **não é o padrão**: JVM do processador com `-XX:+UseSerialGC -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=64m -Xss512k`. O gerador aceita a variável `JOBQUERY_GERADOR_OPTS`.
+- O gerador de carga **já era em fluxo** (a vaga k é recriada quando precisa, não fica uma lista de 1 milhão na memória), então não havia ganho ali.
+
+### Plano para 5 e 10 milhões (não rodado)
+1. **Limitar a VM do Docker** (o ajuste que mais pesa). Criar `C:\Users\<você>\.wslconfig` com:
+   ```ini
+   [wsl2]
+   memory=3GB
+   [experimental]
+   autoMemoryReclaim=dropCache
+   ```
+   e rodar `wsl --shutdown`. **É configuração do sistema: o Gabriel decide e aplica.** Estimativa (não medida): devolve ~1 GB ao Windows.
+2. **Fechar o que não é do teste** (navegador, outros contêineres) e medir a RAM livre antes de começar.
+3. **Limpar as linhas sintéticas antes de cada escala**: o volume do Postgres já tem 1,5 GB, quase tudo sintético (`DELETE FROM prata_vagas WHERE sintetica; DELETE FROM bronze_vagas WHERE (payload->>'_sintetica')::boolean; VACUUM FULL;`).
+4. **Disco do Kafka:** 1 milhão de eventos sem descrição ocupa centenas de MB; 10 milhões, alguns GB. Com o volume agora certo, baixar a retenção para o teste (`KAFKA_LOG_RETENTION_HOURS: 6`).
+5. Rodar com a amostragem de memória ao lado e **parar se a RAM livre ficar abaixo de 300 MB**:
+   ```powershell
+   py -3 carga.py 5000000
+   py -3 carga.py 10000000
+   ```
+   Estimativa (proporcional ao 1 milhão, não medida): ~4–5 min para 5 milhões e ~8–10 min para 10 milhões, com o Postgres crescendo ~1,5 GB a cada 2–3 milhões de linhas.
+
 ## Trade-offs (as escolhas e o que custaram)
 
 **Kotlin × Java × Python**
