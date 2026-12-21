@@ -13,6 +13,28 @@ Os números estão em `README.md` (o antes, em Python) e em `jvm/resultados_carg
 - **Python no banco:** dados, machine learning e automação. A JVM fica com o caminho do dinheiro. É a divisão do JobQuery: Python na análise, JVM no núcleo.
 - **Cuidado:** o ganho de 4x não é "Java 4x mais rápido que Python". Veio da arquitetura toda (fila, 3 consumidores em paralelo, Postgres). A JVM ajuda no paralelismo; a decisão principal foi desacoplar.
 
+## Contexto de mercado: o que a Uber publica (lido em 21/12/2026)
+Fonte: blog de engenharia da Uber. Números da Uber; a ligação com o JobQuery é minha.
+
+**Agentes de IA (artigo "How Uber Evals 1 Million Agent Skill Invocations a Month", 23/11/2026)**
+- Skills (arquivos SKILL.md que ensinam o agente a fazer uma tarefa): de 1 (out/2025) para mais de 5.000 (nov/2026); mais de 1 milhão de usos num mês. Não é "1 milhão de agentes treinados".
+- As 5 dicas:
+  1. **Medir antes e depois de cada mudança**: nem toda otimização funcionou. (JobQuery: −71% de tempo na coleta, medido.)
+  2. **Ablação**: rodar com e sem a skill e comparar. Sem a skill de consulta ao banco: 6x mais erros, 31% mais tempo.
+  3. **Código no lugar de IA quando o passo é fixo** (checagem determinística). (JobQuery: deduplicação por chave natural, não por IA.)
+  4. **Especificação antes**: objetivo, saída esperada, o que é proibido.
+  5. **Menos é mais**: instrução longa pode piorar o agente.
+- Avaliam o **caminho** do agente (ferramentas certas, na ordem certa), não só o resultado.
+- Limite: quase todos os números são de casos isolados. "70% dos PRs vêm de agentes" é de site de terceiros, sem confirmação; não usar.
+
+**Kafka e dados (ligam direto com o JobQuery)**
+- **uForwarder (fev/2026)**: um proxy que esconde a complexidade dos consumidores Kafka e entrega as mensagens aos serviços por gRPC. Problema que resolve: uma mensagem lenta travando a fila inteira (*head-of-line blocking*).
+- **IngestionNext (dez/2025)**: o data lake saiu de lote para streaming (Kafka → Flink); o dado ficou fresco em minutos, não em horas. (É o caminho bronze em lote → fila do JobQuery.)
+
+**Arquitetura (clássico, 2020)**
+- **DOMA** (*Domain-Oriented Microservice Architecture*): com ~2.200 microsserviços críticos, achar a causa de um bug exigia passar por ~50 serviços de 12 times. Solução: agrupar serviços em **domínios** com **uma porta de entrada** (gateway) cada.
+- **Lição para entrevista:** microsserviço demais também é problema; o JobQuery tem 2 serviços (coletor e processador) porque é o que a escala pede.
+
 ## Pitch de 30 segundos
 
 > Sou backend. Meu projeto principal é o JobQuery, um pipeline que coleta vagas de emprego.
