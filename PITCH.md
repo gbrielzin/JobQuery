@@ -108,6 +108,7 @@ Separei o script em duas partes que conversam por eventos:
 - Um processador em Java, também com Spring Boot. Ele lê os eventos com 3 consumidores em paralelo, limpa os dados e grava na camada prata, sem duplicar.
 - Por cima, uma API REST com login por token JWT, para consultar estatísticas por cidade e por modelo de trabalho.
 Para explicar o Kafka eu uso o exemplo do restaurante: o garçom não leva o pedido até o cozinheiro e fica esperando. Ele pendura a comanda no trilho. A cozinha pega quando pode. Se entrar mais gente na cozinha, sai mais rápido. E a comanda fica registrada: dá para refazer o pedido depois.
+O nome técnico disso é **comunicação assíncrona**: o coletor publica e segue em frente, sem esperar o processador gravar. Já a minha API é **síncrona**: quem pede fica esperando a resposta. Uso os dois, cada um onde faz sentido.
 
 ### 7. O teste de carga
 Eu não tenho milhões de usuários, então fiz o que as empresas fazem antes de colocar sistema no ar: teste de carga.
@@ -129,6 +130,7 @@ Na prática, isso serve para quando a regra de negócio muda: eu reprocesso o hi
 ### 9. O que eu aprendi com os números (honestidade técnica)
 Com 10 mil eventos, as duas versões empataram: cerca de 7 mil eventos por segundo cada uma. O Kafka tem um custo. Ele só se paga com volume. Para um sistema pequeno, eu não usaria.
 E o ganho de 4 vezes não quer dizer que Java é 4 vezes mais rápido que Python. Mudou a arquitetura toda: fila, paralelismo, Postgres. A JVM ajuda no paralelismo, mas a decisão principal foi desacoplar.
+Eu meço a latência por percentil: o tempo entre o coletor publicar a vaga e ela estar gravada no Postgres. Com 100 mil eventos, deu **P50 de 1,7 s e P95 de 2,0 s**: 95% das vagas gravadas em até 2 segundos (teste de carga sintético). Olho o P95, e não a média, porque quem sente o sistema lento são os casos do fim da fila.
 No teste de 1 milhão, a latência subiu: metade dos eventos esperou mais de 15 segundos. Não era lentidão: o gerador produzia mais rápido do que o banco gravava, e formou fila. O próximo passo seria mais partições e mais consumidores.
 
 ### 10. Medi antes de otimizar
@@ -281,11 +283,11 @@ Cada história mostra uma qualidade além da técnica. Ensaiar em voz alta, 45 s
 - Eliminei **90% dos registros duplicados** (13.174 vistos → 1.264 únicos) com chave natural e upsert, garantindo que reprocessamentos não gerem dados repetidos.
 - Reduzi em **73%** o tempo de processamento (197 → 53 s) em teste de carga com **1 milhão de eventos sintéticos**, ao migrar de Python + SQLite para consumidores paralelos em Java com Kafka e PostgreSQL, com **zero duplicados gravados**.
 - Validei a idempotência reprocessando **1,2 milhão de eventos** do histórico do Kafka (replay) sem gravar nenhuma linha repetida.
-- Garanti a confiabilidade com **25 testes automatizados** (JUnit e pytest), incluindo integração com o PostgreSQL, e métricas de vazão e latência com Spring Actuator e Micrometer.
+- Garanti a confiabilidade com **25 testes automatizados** (JUnit e pytest), incluindo integração com o PostgreSQL, e métricas de vazão e latência por percentil (P50 e P95; 95% das vagas gravadas em até 2 s no teste de 100 mil eventos sintéticos) com Spring Actuator e Micrometer.
 
 ### English (Yudi's format: result verb + before → after + how)
 - Cut processing time by **73%**, from 197 to 53 seconds, in a synthetic load test with **1 million events**, by moving from Python and SQLite to parallel Java consumers over Kafka and PostgreSQL, with zero duplicate rows.
 - Validated end-to-end idempotency by replaying **1.2 million events** from Kafka's history with zero new rows written.
 - Cut collection time by **71%** (89.7 → 25.9 min) and portal requests by **53%** (1,150 → 542) by redesigning the search into state filters plus snowball keyword expansion.
 - Removed **90%** of duplicate records (13,174 seen → 1,264 unique) with idempotent ingestion using natural keys and upserts.
-- Built event-driven services in **Kotlin and Java with Spring Boot**, with **25 automated tests** (JUnit, pytest) and throughput and latency metrics via Spring Actuator and Micrometer.
+- Built event-driven services in **Kotlin and Java with Spring Boot**, with **25 automated tests** (JUnit, pytest) and throughput and percentile latency metrics (P50/P95; 95% of events stored within 2 s in a 100k synthetic load test) via Spring Actuator and Micrometer.
