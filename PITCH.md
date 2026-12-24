@@ -13,6 +13,28 @@ Os números estão em `README.md` (o antes, em Python) e em `jvm/resultados_carg
 - **Python no banco:** dados, machine learning e automação. A JVM fica com o caminho do dinheiro. É a divisão do JobQuery: Python na análise, JVM no núcleo.
 - **Cuidado:** o ganho de 4x não é "Java 4x mais rápido que Python". Veio da arquitetura toda (fila, 3 consumidores em paralelo, Postgres). A JVM ajuda no paralelismo; a decisão principal foi desacoplar.
 
+## Contexto de mercado: o que a Uber publica (lido em 21/12/2026)
+Fonte: blog de engenharia da Uber. Números da Uber; a ligação com o JobQuery é minha.
+
+**Agentes de IA (artigo "How Uber Evals 1 Million Agent Skill Invocations a Month", 23/11/2026)**
+- Skills (arquivos SKILL.md que ensinam o agente a fazer uma tarefa): de 1 (out/2025) para mais de 5.000 (nov/2026); mais de 1 milhão de usos num mês. Não é "1 milhão de agentes treinados".
+- As 5 dicas:
+  1. **Medir antes e depois de cada mudança**: nem toda otimização funcionou. (JobQuery: −71% de tempo na coleta, medido.)
+  2. **Ablação**: rodar com e sem a skill e comparar. Sem a skill de consulta ao banco: 6x mais erros, 31% mais tempo.
+  3. **Código no lugar de IA quando o passo é fixo** (checagem determinística). (JobQuery: deduplicação por chave natural, não por IA.)
+  4. **Especificação antes**: objetivo, saída esperada, o que é proibido.
+  5. **Menos é mais**: instrução longa pode piorar o agente.
+- Avaliam o **caminho** do agente (ferramentas certas, na ordem certa), não só o resultado.
+- Limite: quase todos os números são de casos isolados. "70% dos PRs vêm de agentes" é de site de terceiros, sem confirmação; não usar.
+
+**Kafka e dados (ligam direto com o JobQuery)**
+- **uForwarder (fev/2026)**: um proxy que esconde a complexidade dos consumidores Kafka e entrega as mensagens aos serviços por gRPC. Problema que resolve: uma mensagem lenta travando a fila inteira (*head-of-line blocking*).
+- **IngestionNext (dez/2025)**: o data lake saiu de lote para streaming (Kafka → Flink); o dado ficou fresco em minutos, não em horas. (É o caminho bronze em lote → fila do JobQuery.)
+
+**Arquitetura (clássico, 2020)**
+- **DOMA** (*Domain-Oriented Microservice Architecture*): com ~2.200 microsserviços críticos, achar a causa de um bug exigia passar por ~50 serviços de 12 times. Solução: agrupar serviços em **domínios** com **uma porta de entrada** (gateway) cada.
+- **Lição para entrevista:** microsserviço demais também é problema; o JobQuery tem 2 serviços (coletor e processador) porque é o que a escala pede.
+
 ## Pitch de 30 segundos
 
 > Sou backend. Meu projeto principal é o JobQuery, um pipeline que coleta vagas de emprego.
@@ -86,6 +108,7 @@ Separei o script em duas partes que conversam por eventos:
 - Um processador em Java, também com Spring Boot. Ele lê os eventos com 3 consumidores em paralelo, limpa os dados e grava na camada prata, sem duplicar.
 - Por cima, uma API REST com login por token JWT, para consultar estatísticas por cidade e por modelo de trabalho.
 Para explicar o Kafka eu uso o exemplo do restaurante: o garçom não leva o pedido até o cozinheiro e fica esperando. Ele pendura a comanda no trilho. A cozinha pega quando pode. Se entrar mais gente na cozinha, sai mais rápido. E a comanda fica registrada: dá para refazer o pedido depois.
+O nome técnico disso é **comunicação assíncrona**: o coletor publica e segue em frente, sem esperar o processador gravar. Já a minha API é **síncrona**: quem pede fica esperando a resposta. Uso os dois, cada um onde faz sentido.
 
 ### 7. O teste de carga
 Eu não tenho milhões de usuários, então fiz o que as empresas fazem antes de colocar sistema no ar: teste de carga.
@@ -107,6 +130,7 @@ Na prática, isso serve para quando a regra de negócio muda: eu reprocesso o hi
 ### 9. O que eu aprendi com os números (honestidade técnica)
 Com 10 mil eventos, as duas versões empataram: cerca de 7 mil eventos por segundo cada uma. O Kafka tem um custo. Ele só se paga com volume. Para um sistema pequeno, eu não usaria.
 E o ganho de 4 vezes não quer dizer que Java é 4 vezes mais rápido que Python. Mudou a arquitetura toda: fila, paralelismo, Postgres. A JVM ajuda no paralelismo, mas a decisão principal foi desacoplar.
+Eu meço a latência por percentil: o tempo entre o coletor publicar a vaga e ela estar gravada no Postgres. Com 100 mil eventos, deu **P50 de 1,7 s e P95 de 2,0 s**: 95% das vagas gravadas em até 2 segundos (teste de carga sintético). Olho o P95, e não a média, porque quem sente o sistema lento são os casos do fim da fila.
 No teste de 1 milhão, a latência subiu: metade dos eventos esperou mais de 15 segundos. Não era lentidão: o gerador produzia mais rápido do que o banco gravava, e formou fila. O próximo passo seria mais partições e mais consumidores.
 
 ### 10. Medi antes de otimizar
@@ -259,11 +283,11 @@ Cada história mostra uma qualidade além da técnica. Ensaiar em voz alta, 45 s
 - Eliminei **90% dos registros duplicados** (13.174 vistos → 1.264 únicos) com chave natural e upsert, garantindo que reprocessamentos não gerem dados repetidos.
 - Reduzi em **73%** o tempo de processamento (197 → 53 s) em teste de carga com **1 milhão de eventos sintéticos**, ao migrar de Python + SQLite para consumidores paralelos em Java com Kafka e PostgreSQL, com **zero duplicados gravados**.
 - Validei a idempotência reprocessando **1,2 milhão de eventos** do histórico do Kafka (replay) sem gravar nenhuma linha repetida.
-- Garanti a confiabilidade com **25 testes automatizados** (JUnit e pytest), incluindo integração com o PostgreSQL, e métricas de vazão e latência com Spring Actuator e Micrometer.
+- Garanti a confiabilidade com **25 testes automatizados** (JUnit e pytest), incluindo integração com o PostgreSQL, e métricas de vazão e latência por percentil (P50 e P95; 95% das vagas gravadas em até 2 s no teste de 100 mil eventos sintéticos) com Spring Actuator e Micrometer.
 
 ### English (Yudi's format: result verb + before → after + how)
 - Cut processing time by **73%**, from 197 to 53 seconds, in a synthetic load test with **1 million events**, by moving from Python and SQLite to parallel Java consumers over Kafka and PostgreSQL, with zero duplicate rows.
 - Validated end-to-end idempotency by replaying **1.2 million events** from Kafka's history with zero new rows written.
 - Cut collection time by **71%** (89.7 → 25.9 min) and portal requests by **53%** (1,150 → 542) by redesigning the search into state filters plus snowball keyword expansion.
 - Removed **90%** of duplicate records (13,174 seen → 1,264 unique) with idempotent ingestion using natural keys and upserts.
-- Built event-driven services in **Kotlin and Java with Spring Boot**, with **25 automated tests** (JUnit, pytest) and throughput and latency metrics via Spring Actuator and Micrometer.
+- Built event-driven services in **Kotlin and Java with Spring Boot**, with **25 automated tests** (JUnit, pytest) and throughput and percentile latency metrics (P50/P95; 95% of events stored within 2 s in a 100k synthetic load test) via Spring Actuator and Micrometer.
