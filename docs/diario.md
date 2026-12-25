@@ -8,6 +8,9 @@
 
 ---
 
+## 2026-12-26
+- **Fechei o loop do DuckDB (achar→medir→corrigir→re-medir).** A divergência de ontem (Excel 397 vs 186) era o `\b` do RE2 ser fronteira ASCII — não existe flag Unicode pra `\b` no RE2. Corrigi pelo outro lado: `strip_accents()` no texto do lado DuckDB antes do regex (1 linha). **Re-medi exigindo igualdade: conferência `IGUAIS`** (Excel voltou pra 186 nos dois); base inteira **23.557 ms → 4.615 ms (≈5×)**, tech 1.274 → 418 ms (≈3×). Resultado: o ganho virou **adotável** — a migração do §6.2 saiu de "em aberto por correção" pra "em aberto só por custo de 1 motor a mais". → atualizei o case `artigos/2026-12-25_duckdb-olap-antes-depois.md` (seção Correção) e `benchmarks.md`.
+
 ## 2026-12-25
 - **DuckDB antes×depois medido** (eixo 6.2 do roadmap). Ranking de skills: SQLite+regex-no-Python vs DuckDB. **Base inteira (69.363 vagas): 24 s → 3,8 s (6,3×); fatia tech: 1,2 s → 374 ms (3,2×).** Bug/virada: o DuckDB (RE2) casou "excel" dentro de "excelência" (acento multi-byte vira fronteira falsa) → 397 vs 186; o SQLite é o correto. **Lição:** trocar de motor cobra custo de correção, re-medir com resultado idêntico antes de migrar. → virou `artigos/2026-12-25_duckdb-olap-antes-depois.md` + bench reprodutível `radar/bench_ranking_duckdb.py`.
 

@@ -14,7 +14,8 @@
 ## Benchmarks medidos
 | O que | Antes | Depois | Ganho | Como mediu | Data |
 |---|---|---|---|---|---|
-| Ranking de skills — motor da query (DuckDB × SQLite+regex), base inteira | 23.764 ms | 3.772 ms | **−84% / 6,3×** | `radar/bench_ranking_duckdb.py`, 69.363 vagas, mediana de 5 | 25/12 |
+| Ranking de skills — motor da query (DuckDB × SQLite+regex), base inteira | 23.557 ms | 4.615 ms | **−80% / ≈5×** (conferência `IGUAIS` após correção) | `radar/bench_ranking_duckdb.py`, 69.363 vagas, mediana de 5 | 26/12 |
+| Correção da divergência DuckDB (acento) — Excel inflado → correto | 397 (errado) | 186 (= SQLite) | **0 divergência**, 1 linha (`strip_accents`) | mesmo bench, conferência D4/D8 | 26/12 |
 | Deduplicação do radar | 13.174 vagas | 1.264 únicas | **−90%**, 0 erro em 1.150 pág. | tabelas `rodadas`/`vagas` | 17/12 |
 
 ## A medir (sem número honesto ainda — não chutar)
