@@ -9,11 +9,15 @@ Read-only. Nao altera o banco. DuckDB e dependencia OPCIONAL (so deste bench):
     py -m pip install duckdb
     py bench_ranking_duckdb.py
 
-Achado honesto (25/12/2026): o DuckDB (RE2) casa "excel" dentro de "excelencia"
-porque o acento multi-byte vira fronteira de palavra falsa para `\\bexcel\\b`; o
-Python (Unicode-aware) acerta. Logo o numero do SQLite e o certo. Conclusao: trocar
-de motor NAO e so trocar de motor -- muda o dialeto de regex e o tratamento de
-acento, e isso precisa ser reconciliado ANTES de confiar no ganho de velocidade.
+Achado (25/12/2026): o DuckDB (RE2) casava "excel" dentro de "excelencia" porque o
+acento multi-byte virava fronteira de palavra falsa para `\\bexcel\\b`; o Python
+(Unicode-aware) acertava. Logo o numero do SQLite era o certo.
+
+Correcao (26/12/2026): no lado do DuckDB o texto passa por strip_accents() ANTES do
+regex. Com o acento removido, o `\\b` ASCII do RE2 volta a bater igual ao Python e a
+conferencia da IGUAIS. Licao que fica: trocar de motor NAO e so trocar de motor --
+muda o dialeto de regex e o tratamento de acento; so da pra confiar no ganho de
+velocidade depois de reconciliar o resultado (aqui, 1 linha: strip_accents).
 """
 import collections
 import os
@@ -43,6 +47,11 @@ STACK = {
 }
 TERMOS = {**LINGUAGENS, **STACK}
 TXT = "lower(coalesce(titulo,'')||' '||coalesce(habilidades,'')||' '||coalesce(descricao,''))"
+# No DuckDB, tiramos o acento do texto antes do regex. O RE2 trata `\b` como fronteira
+# ASCII, entao entre "excel" e o "e" acentuado de "excelencia" ele via fronteira falsa e
+# casava errado. Com strip_accents o acento vira letra ASCII e o `\b` passa a bater igual
+# ao Python (Unicode-aware). So muda o lado do DuckDB; os padroes continuam identicos.
+TXT_DUCK = f"strip_accents({TXT})"
 ONDE = "WHERE lower(areas) LIKE '%tecnolog%'"
 
 
@@ -63,7 +72,7 @@ def duck_rank(dcon, onde):
     sel = ", ".join(
         f"count(*) FILTER (WHERE regexp_matches(txt, {_q(pat)})) AS c{i}"
         for i, pat in enumerate(TERMOS.values()))
-    q = f"WITH t AS (SELECT {TXT} AS txt FROM vagas {onde}) SELECT {sel} FROM t"
+    q = f"WITH t AS (SELECT {TXT_DUCK} AS txt FROM vagas {onde}) SELECT {sel} FROM t"
     row = dcon.execute(q).fetchone()
     base = dcon.execute(f"SELECT count(*) FROM vagas {onde}").fetchone()[0]
     return collections.Counter(dict(zip(TERMOS.keys(), row))), base
