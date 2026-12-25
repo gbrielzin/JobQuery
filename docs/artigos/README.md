@@ -25,6 +25,8 @@ Cada PR mergeado pode virar um (ver skill `/conteudo`).
 
 ## Fila
 - [x] **01 —** Radar de vagas ético: por que MCP e não burlar o LinkedIn (`2026-12-24_radar-etico-mcp.md`) — *rascunho*
-- [ ] 02 — Bronze → DuckDB: modelando 69k vagas cruas (pós-coleta)
-- [ ] 03 — Construindo meu próprio MCP sobre o warehouse
-- [ ] 04 — O ranking de linguagens que o mercado realmente pede (saída ouro)
+- [x] **02 —** MCP de dado público: câmbio/IPCA/Selic do BCB sem tocar em PII (`2026-12-24_mcp-dado-publico-bcb.md`) — *rascunho*
+- [x] **03 —** DuckDB antes×depois: 6× no ranking — e a pegadinha do acento que quase virou número errado (`2026-12-25_duckdb-olap-antes-depois.md`) — *rascunho*
+- [ ] 04 — Construindo meu próprio MCP sobre o warehouse (aprofundar `mcp_mercado.py`)
+- [ ] 05 — O ranking de linguagens que o mercado realmente pede (saída ouro)
+- [ ] 06 — Multi-fonte sem inflar: dedup cross-source (quando entrar a 2ª fonte BR)
