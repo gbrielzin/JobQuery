@@ -10,6 +10,7 @@ versionadas junto. O "blog" é a camada que publica as melhores.
 | [`arquitetura.md`](arquitetura.md) | Como o sistema funciona: C4, decisões, roadmap de escala §6 | por mudança estrutural |
 | [`adr/`](adr/) | Architecture Decision Records (uma decisão por arquivo) | por decisão |
 | [`diario.md`](diario.md) | Captura **crua** do dia a dia (3 linhas/entrada) | **todo dia** |
+| [`benchmarks.md`](benchmarks.md) | Métricas de melhoria (antes × depois) de skills, workflows e decisões técnicas | por experimento |
 | [`artigos/`](artigos/) | Writeups lapidados — o engineering blog | semanal / por marco |
 
 ## O loop (rotina de engenheiro)
