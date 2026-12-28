@@ -33,7 +33,7 @@ def cita(texto, termo):
 def serve(vaga, perfil):
     """R9 e R10: lugar, nível e idade da vaga. Devolve o motivo da recusa, ou None se a vaga serve."""
     titulo, local = str(vaga.get("titulo") or ""), simples(vaga.get("local") or "")
-    if cita(titulo, "pcd") and "exclusiv" in simples(titulo):
+    if re.search(r"\bpcd\b|com deficiencia", simples(titulo)) and "exclusiv" in simples(titulo):
         return "vaga exclusiva para PCD"
     if any(cita(titulo, n) for n in perfil.get("fora", [])):
         return "nível acima do perfil"

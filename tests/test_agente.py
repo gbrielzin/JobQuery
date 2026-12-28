@@ -110,6 +110,7 @@ def test_ferramentas_do_agente_devolvem_lista_estruturada():
     ({"titulo": "Estágio TI", "local": "Taboão da Serra/SP"}, False),
     ({"titulo": "Dev Sênior", "local": "Vitória/ES"}, False),
     ({"titulo": "Dev Jr (Exclusiva PcD)", "local": "Vitória/ES"}, False),
+    ({"titulo": "Dev Jr (Exclusiva para pessoas com deficiência)", "local": "Vitória/ES"}, False),
     ({"titulo": "Dev Jr", "local": "Ukraine", "modalidade": "remoto", "source": "himalayas"}, False),
     ({"titulo": "Dev Jr", "local": "", "modalidade": "remoto", "source": "solides"}, True)])
 def test_r9_lugar_e_nivel(vaga, ok):
@@ -151,3 +152,15 @@ def test_ia_ocupada_tenta_de_novo_e_depois_desiste(monkeypatch, falhas, ok):
         with pytest.raises(OSError):
             modelos.gemini(ctx)
         assert len(chamadas) == len(modelos.ESPERAS) + 1
+
+
+def test_gabarito_mistura_grupos_e_nao_revela_a_nota():
+    import julgar
+    vagas = [{**BOA, "id": str(i), "titulo": f"{'Dev Júnior' if i % 2 else 'Analista'} {i}", "empresa": "X</script>"} for i in range(90)]
+    lista = julgar.sortear(vagas, PERFIL)
+    assert len(lista) == 50 and len({v["id"] for v in lista}) == 50 and {v["grupo"] for v in lista} == set(julgar.GRUPOS)
+    html = julgar.pagina(lista)
+    assert html.count("</script>") == 1 and '"grupo"' not in html
+    assert julgar.interpretar("VAGAS 1s 2n", 50) == {1: "s", 2: "n"}
+    with pytest.raises(ValueError):
+        julgar.interpretar("VAGAS 51s", 50)
