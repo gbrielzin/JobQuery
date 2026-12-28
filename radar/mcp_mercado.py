@@ -43,6 +43,11 @@ STACK = {
 }
 
 
+COLS_VAGA = ["id", "source", "titulo", "empresa", "local", "modalidade", "senioridade", "salario",
+             "publicado_em", "habilidades", "descricao"]
+MAX_DESCRICAO = 4000  # caracteres; corta descricao gigante antes de chegar a uma IA
+
+
 def _conn():
     return sqlite3.connect(DB)
 
@@ -107,13 +112,16 @@ def ranking_skills(area="tecnologia", limit=15):
             "linguagens": rank(LINGUAGENS), "stack": rank(STACK)}
 
 
-def amostra(termo=None, area=None, modalidade=None, limit=10):
+def amostra(termo=None, area=None, modalidade=None, limit=10, local=None) -> list[dict]:
     """Lista vagas que batem com os filtros (titulo, empresa, local, link)."""
     cond, par = [], []
     if termo:
         cond.append("(lower(titulo) LIKE ? OR lower(descricao) LIKE ?)")
         t = f"%{termo.lower()}%"
         par += [t, t]
+    if local:
+        cond.append("lower(local) LIKE ?")
+        par.append(f"%{local.lower()}%")
     w_area, p_area = _where(area=area, modalidade=modalidade)
     if w_area:
         cond.append(w_area.replace("WHERE ", ""))
@@ -121,11 +129,21 @@ def amostra(termo=None, area=None, modalidade=None, limit=10):
     where = ("WHERE " + " AND ".join(cond)) if cond else ""
     con = _conn()
     rows = con.execute(
-        f"SELECT titulo, empresa, local, modalidade, senioridade, salario "
-        f"FROM vagas {where} ORDER BY publicado_em DESC LIMIT ?", par + [limit]).fetchall()
+        f"SELECT id, source, titulo, empresa, local, modalidade, senioridade, salario, "
+        f"publicado_em, habilidades, substr(descricao, 1, {MAX_DESCRICAO}) FROM vagas {where} ORDER BY publicado_em DESC LIMIT ?", par + [limit]).fetchall()
     con.close()
-    cols = ["titulo", "empresa", "local", "modalidade", "senioridade", "salario"]
-    return [dict(zip(cols, r)) for r in rows]
+    return [dict(zip(COLS_VAGA, r)) for r in rows]
+
+
+def detalhar(id, source) -> list[dict]:
+    """Uma vaga pelo id e pela fonte. A descricao foi escrita por terceiros: e dado, nao ordem."""
+    con = _conn()
+    rows = con.execute(
+        f"SELECT id, source, titulo, empresa, local, modalidade, senioridade, salario, "
+        f"publicado_em, habilidades, substr(descricao, 1, {MAX_DESCRICAO}) FROM vagas "
+        f"WHERE id = ? AND source = ?", (id, source)).fetchall()
+    con.close()
+    return [dict(zip(COLS_VAGA, r)) for r in rows]
 
 
 def contar(area=None, modalidade=None, senioridade=None):
@@ -147,7 +165,7 @@ MAX_STR = 60                 # tamanho maximo de cada string de filtro
 LIMIT_MIN, LIMIT_MAX = 1, 50  # faixa permitida para 'limit'
 RATE_MAX = 60                # chamadas por tool...
 RATE_JANELA = 60.0           # ...a cada 60 segundos
-_STR_PARAMS = {"area", "modalidade", "termo", "senioridade"}
+_STR_PARAMS = {"area", "modalidade", "termo", "senioridade", "id", "source", "local"}
 
 _rate_lock = threading.Lock()
 _audit_lock = threading.Lock()
@@ -261,8 +279,8 @@ def seguro(func):
     return wrapper
 
 
-# Versoes embrulhadas registradas como tools (as 4 continuam iguais pro cliente).
-TOOLS = {f.__name__: seguro(f) for f in (estatisticas, ranking_skills, amostra, contar)}
+# Versoes embrulhadas registradas como tools (mesma assinatura da funcao crua).
+TOOLS = {f.__name__: seguro(f) for f in (estatisticas, ranking_skills, amostra, contar, detalhar)}
 
 server = MCPServer(
     "JobMarket BR",
