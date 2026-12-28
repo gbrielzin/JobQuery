@@ -2,6 +2,7 @@ package jobquery.processor;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,13 +20,19 @@ import org.springframework.security.web.SecurityFilterChain;
 
 /**
  * Autenticação da API com JWT (JSON Web Token) assinado com HMAC-SHA256.
- * O segredo vem da variável JOBQUERY_JWT_SECRET; o valor padrão só serve para rodar no notebook.
+ * O segredo vem da variável JOBQUERY_JWT_SECRET. Sem ela, cada subida sorteia um: segredo padrão em código
+ * público deixaria qualquer pessoa assinar um token válido.
  */
 @Configuration
 public class SegurancaConfig {
 
     @Bean
-    SecretKey chaveJwt(@Value("${jobquery.jwt.segredo}") String segredo) {
+    SecretKey chaveJwt(@Value("${jobquery.jwt.segredo:}") String segredo) {
+        if (segredo.isBlank()) {
+            byte[] sorteado = new byte[32];
+            new SecureRandom().nextBytes(sorteado);
+            return new SecretKeySpec(sorteado, "HmacSHA256");
+        }
         byte[] bytes = segredo.getBytes(StandardCharsets.UTF_8);
         if (bytes.length < 32) {
             throw new IllegalStateException("JOBQUERY_JWT_SECRET precisa de pelo menos 32 caracteres (HS256)");

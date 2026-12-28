@@ -95,7 +95,7 @@ Invoke-RestMethod http://localhost:8081/api/stats/por-cidade -Headers @{Authoriz
 
 | Variável | Para quê | Padrão |
 |---|---|---|
-| `JOBQUERY_JWT_SECRET` | segredo HMAC que assina o token (HS256, 32+ caracteres) | um segredo **só de desenvolvimento**, escrito no `application.yml`. Em qualquer ambiente fora do notebook, defina o seu |
+| `JOBQUERY_JWT_SECRET` | segredo HMAC que assina o token (HS256, 32+ caracteres) | nenhum: sem ela, a API sorteia um segredo a cada subida e os tokens antigos deixam de valer |
 | `JOBQUERY_API_USER` | usuário de dev | `dev` |
 | `JOBQUERY_API_PASSWORD` | senha de dev | nenhuma: a API gera uma aleatória a cada subida e mostra no log |
 | `JOBQUERY_JWT_TTL` | validade do token em segundos | `3600` |

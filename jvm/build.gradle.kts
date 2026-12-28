@@ -6,4 +6,6 @@ plugins {
 }
 subprojects {
     repositories { mavenCentral() }
+    // versões exatas em gradle.lockfile; atualizar com: gradle dependencies --write-locks
+    dependencyLocking { lockAllConfigurations() }
 }

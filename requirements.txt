@@ -1,0 +1,6 @@
+# versões exatas; conferidas por seguranca/dependencias.py
+duckdb==1.5.5
+mcp==2.4.1
+openpyxl==3.1.5
+requests==2.34.2
+pytest==9.1.1
