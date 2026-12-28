@@ -1,8 +1,8 @@
 package jobquery.collector
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
 import java.security.MessageDigest
 
 /** Uma vaga crua, como a Gupy entrega, mais a "impressão digital" da descrição. */
@@ -14,7 +14,7 @@ object Hashing {
         MessageDigest.getInstance("SHA-256").digest(texto.toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it) }
 
-    fun daVaga(payload: JsonNode): String = sha256(payload.path("description").asText(""))
+    fun daVaga(payload: JsonNode): String = sha256(payload.path("description").asString(""))
 }
 
 /** Decide o que é novo, o que mudou e o que é igual (idempotência: igual não gera evento). */

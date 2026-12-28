@@ -67,3 +67,14 @@ Uso previsto com 1 estado e 10 termos: ~300 execuções do coletor por mês, ~30
 - **SQS aqui, Kafka no notebook:** o SQS é gerenciado, cobra por pedido e cabe na cota grátis; o Kafka guarda o histórico e permite replay, mas na AWS (MSK) custa por hora ligado. Para coleta diária, o SQS ganha.
 - **`MaximumConcurrency: 2`:** limita os coletores em paralelo, para não martelar o portal (o mesmo espírito da pausa de 2 s).
 - **Limite de 15 min da Lambda:** por isso cada mensagem é uma busca pequena (≤ 9 páginas, < 1 min), e não um estado inteiro.
+
+## Terraform (28/12/2026)
+
+`terraform/` descreve o mesmo sistema do `template.yaml` (SAM), mais um alarme de "não rodou hoje" e um painel. Use **um ou outro** na conta, nunca os dois. Ainda não foi aplicado na AWS.
+
+```
+py aws/empacotar.py          # gera o zip das Lambdas
+cd aws/terraform
+terraform init
+terraform test               # não precisa de conta AWS
+```

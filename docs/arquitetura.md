@@ -156,6 +156,7 @@ nuvem.
 
 ### 6.1 Mais fontes (Sólides → + Himalayas → + Gupy → …)
 
+- **Atualização (28/12/2026).** A Gupy entrou como 3ª fonte (2.559 vagas, total 71.922). Repetição entre portais: 1 em 1.308, então a chave simples basta por ora (ADR-009). O texto abaixo é o retrato anterior.
 - **Fato.** Hoje há **2 fontes vivas** no bronze, na mesma tabela `vagas`:
   `solides` (BR, 66.155 vagas) e `himalayas` (remoto internacional, 3.208 vagas) —
   total **69.363**. A tabela `vagas` já é **única** e tem a coluna `source` como

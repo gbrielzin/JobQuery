@@ -26,3 +26,9 @@ Cada ADR tem: **Título · Status · Contexto · Decisão · Consequências/Trad
 | [ADR-003](ADR-003-bronze-sqlite-depois-duckdb.md) | Bronze em SQLite primeiro, DuckDB depois | Aceito |
 | [ADR-004](ADR-004-mcp-seguranca-sem-token.md) | MCP com validação/auditoria/rate-limit sem token | Aceito |
 | [ADR-005](ADR-005-enriquecimento-so-dado-publico.md) | Enriquecimento só com dado público agregado (LGPD) | Aceito |
+| [ADR-006](ADR-006-checagem-de-seguranca-no-ci.md) | Checagem de segurança no CI e Spring Boot 4.2.1 | Aceito |
+| [ADR-007](ADR-007-resposta-da-ia-nao-e-confiavel.md) | Resposta da IA tratada como entrada não confiável | Aceito |
+| [ADR-008](ADR-008-terraform-e-alarme-de-silencio.md) | Terraform e alarme para quando nada roda | Aceito, não aplicado |
+| [ADR-009](ADR-009-agente-propoe-codigo-garante.md) | O agente propõe, o código garante e a pessoa decide | Aceito; a IA ainda não venceu a regra |
+| [ADR-010](ADR-010-dynamodb-para-vagas-vistas.md) | DynamoDB para lembrar quais vagas já foram vistas | Aceito, não aplicado |
+| [ADR-011](ADR-011-rastro-de-ponta-a-ponta.md) | Rastro da vaga do Kotlin ao Java | Aceito |

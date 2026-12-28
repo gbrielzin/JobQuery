@@ -14,3 +14,15 @@ data,rotulo,escala,stack,eventos_s,p50_ms,p95_ms,tempo_total_s,duplicados_entrad
 2026-12-20T07:21:23,teste de carga sintético,5000000,Python+SQLite (antes),6425,,,778.2,500242,4499758,4499758,0,3.58
 2026-12-20T07:43:17,teste de carga sintético,10000000,Kotlin+Kafka+Java+Postgres,7819,352016,600000,1288.8,1000146,8999854,8999854,0,3.72
 2026-12-20T08:10:50,teste de carga sintético,10000000,Python+SQLite (antes),6210,,,1610.2,1000836,8999164,8999164,0,3.92
+2026-12-28T12:29:35,antes: Spring Boot 3.5.6,100000,Kotlin+Kafka+Java+Postgres,18457,1628,2302,11.8,10126,89874,89874,0,0.96
+2026-12-28T12:29:45,antes: Spring Boot 3.5.6,100000,Kotlin+Kafka+Java+Postgres,22665,1270,1853,10.0,10126,89874,89874,0,0.81
+2026-12-28T12:29:55,antes: Spring Boot 3.5.6,100000,Kotlin+Kafka+Java+Postgres,23685,1277,1848,9.6,10126,89874,89874,0,0.69
+2026-12-28T12:33:19,depois: Spring Boot 4.2.1,100000,Kotlin+Kafka+Java+Postgres,15818,1977,2587,13.4,10126,89874,89874,0,0.82
+2026-12-28T12:33:30,depois: Spring Boot 4.2.1,100000,Kotlin+Kafka+Java+Postgres,18018,1336,2551,11.2,10126,89874,89874,0,0.85
+2026-12-28T12:33:41,depois: Spring Boot 4.2.1,100000,Kotlin+Kafka+Java+Postgres,20235,1378,2092,10.2,10126,89874,89874,0,0.86
+2026-12-28T12:36:31,depois: Spring Boot 4.2.1,100000,Kotlin+Kafka+Java+Postgres,15833,1874,2313,11.9,10126,89874,89874,0,1.42
+2026-12-28T12:36:42,depois: Spring Boot 4.2.1,100000,Kotlin+Kafka+Java+Postgres,19554,1415,2146,10.6,10126,89874,89874,0,1.28
+2026-12-28T12:36:52,depois: Spring Boot 4.2.1,100000,Kotlin+Kafka+Java+Postgres,19486,1396,2071,10.6,10126,89874,89874,0,1.22
+2026-12-28T12:37:41,antes: Spring Boot 3.5.6,100000,Kotlin+Kafka+Java+Postgres,36914,28303,28617,36.5,10126,89874,89874,0,1.45
+2026-12-28T12:37:50,antes: Spring Boot 3.5.6,100000,Kotlin+Kafka+Java+Postgres,25157,1240,1860,9.0,10126,89874,89874,0,1.12
+2026-12-28T12:38:01,antes: Spring Boot 3.5.6,100000,Kotlin+Kafka+Java+Postgres,19209,1329,1969,10.6,10126,89874,89874,0,1.19

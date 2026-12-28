@@ -14,3 +14,11 @@ jvm/.gradle/
 jvm/**/.gradle/
 jvm/.kotlin/
 jvm/**/.kotlin/
+
+# Terraform: plugins baixados e estado (o estado pode ter segredo)
+.terraform/
+*.tfstate
+*.tfstate.*
+# valores pessoais (e-mail do alerta) e o zip gerado
+*.tfvars
+aws/terraform/build/

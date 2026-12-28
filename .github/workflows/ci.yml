@@ -20,6 +20,41 @@ jobs:
       - run: pip install pytest openpyxl
       - run: pytest -q
 
+  seguranca:
+    name: Segurança (segredos, bibliotecas, permissões)
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS: "8.30.1"
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # o histórico inteiro: senha apagada continua no git
+      - name: Segredo no código ou no histórico
+        run: |
+          curl -sSfL -o /tmp/gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS}/gitleaks_${GITLEAKS}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  /tmp/gitleaks.tgz" | sha256sum -c
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          /tmp/gitleaks git --redact --no-banner .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Biblioteca com falha conhecida
+        if: always()
+        run: python seguranca/dependencias.py
+      - uses: hashicorp/setup-terraform@v4
+        if: always()
+        with:
+          terraform_version: "1.17.3"
+      - name: Permissões da AWS (Terraform, sem conta)
+        if: always()
+        run: |
+          python aws/empacotar.py
+          cd aws/terraform
+          terraform init -input=false
+          terraform validate
+          terraform test
+
   jvm:
     name: Kotlin + Java (gradle build)
     runs-on: ubuntu-latest

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Serve ou não serve?</title>
+<style>
+:root{--fundo:#eef1ec;--carta:#fff;--tinta:#1c2a24;--fraca:#5c6b63;--linha:#d5dcd6;--sim:#12734a;--nao:#b3402e}
+@media(prefers-color-scheme:dark){:root{--fundo:#121815;--carta:#1d2622;--tinta:#e9efeb;--fraca:#a0aea6;--linha:#34403a;--sim:#4cc38a;--nao:#f0836f}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--fundo);color:var(--tinta);font:16px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;max-width:520px;margin:auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;min-height:44px}
+progress{flex:1;height:6px;accent-color:var(--sim)}
+#conta{font-variant-numeric:tabular-nums;color:var(--fraca)}
+button{font:inherit;color:inherit;border:0;border-radius:12px;min-height:48px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sim);outline-offset:2px}
+#voltar{background:none;color:var(--fraca);padding:0 4px}
+#voltar:disabled{opacity:.35}
+#palco{flex:1;min-height:0;position:relative;margin:8px 0 14px}
+#carta{position:absolute;inset:0;background:var(--carta);border:1px solid var(--linha);border-radius:18px;padding:20px;overflow-y:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#carta.solta{transition:transform .2s ease-out,opacity .2s}
+h1{font-size:1.35rem;line-height:1.2;margin:0 0 6px;text-wrap:balance;overflow-wrap:anywhere}
+.onde{margin:0;font-weight:600}.det{margin:2px 0 14px;color:var(--fraca)}
+#texto{margin:0;border-top:1px solid var(--linha);padding-top:14px;overflow-wrap:anywhere}
+.selo{position:absolute;top:18px;z-index:2;padding:6px 14px;border-radius:10px;font-weight:700;color:var(--carta);opacity:0;pointer-events:none}
+#sSim{left:18px;background:var(--sim)}#sNao{right:18px;background:var(--nao)}
+#botoes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#botoes button{min-height:60px;font-weight:700;color:var(--carta)}
+#bNao{background:var(--nao)}#bSim,#copiar{background:var(--sim);color:var(--carta)}
+#fim{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+textarea{width:100%;height:130px;font:14px/1.4 ui-monospace,monospace;background:var(--carta);color:inherit;border:1px solid var(--linha);border-radius:12px;padding:12px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#carta.solta{transition:none}}
+</style>
+</head>
+<body>
+<header><button id="voltar">Desfazer</button><progress id="barra" value="0"></progress><span id="conta"></span></header>
+<main id="palco"><div class="selo" id="sSim">Serve</div><div class="selo" id="sNao">Não serve</div>
+<article id="carta"><h1 id="titulo"></h1><p class="onde" id="onde"></p><p class="det" id="det"></p><p id="texto"></p></article></main>
+<div id="botoes"><button id="bNao">Não serve</button><button id="bSim">Serve</button></div>
+<section id="fim" hidden><h1>Pronto, acabou</h1><p id="resumo" style="margin:0"></p><button id="copiar">Copiar resultado</button><textarea id="saida" readonly aria-label="Resultado"></textarea><p style="margin:0;color:var(--fraca)">Cole no chat.</p></section>
+<script>
+const V=/*DADOS*/[];
+const $=i=>document.getElementById(i),CH='julgar-vagas-'+V.length;
+let votos=[];try{votos=JSON.parse(localStorage.getItem(CH))||[]}catch(e){}
+let travado=false,x0=null,y0=0,dx=0,lado=false;
+function guarda(){try{localStorage.setItem(CH,JSON.stringify(votos))}catch(e){}}
+function mostra(){
+  const i=votos.length,fim=i>=V.length,c=$('carta');
+  $('palco').hidden=$('botoes').hidden=fim;$('fim').hidden=!fim;
+  $('barra').max=V.length;$('barra').value=i;$('conta').textContent=Math.min(i+1,V.length)+' de '+V.length;$('voltar').disabled=!i;
+  c.className='';c.style.transform='';c.style.opacity='';$('sSim').style.opacity=$('sNao').style.opacity=0;
+  if(fim){$('resumo').textContent=votos.filter(v=>v==='s').length+' servem e '+votos.filter(v=>v==='n').length+' não servem.';
+    $('saida').value='VAGAS '+votos.map((v,k)=>V[k].n+v).join(' ');return}
+  const v=V[i];$('titulo').textContent=v.titulo;$('onde').textContent=v.empresa;
+  $('det').textContent=[v.local,v.modalidade,v.salario,v.publicado_em&&'publicada em '+v.publicado_em.split('-').reverse().join('/')].filter(Boolean).join(' · ');
+  $('texto').textContent=v.texto||'Sem descrição.';c.scrollTop=0}
+function vota(q){if(travado||votos.length>=V.length)return;travado=true;const c=$('carta'),s=q==='s'?1:-1;
+  c.className='solta';c.style.transform=`translateX(${s*120}%) rotate(${s*10}deg)`;c.style.opacity=0;$(s>0?'sSim':'sNao').style.opacity=1;
+  setTimeout(()=>{votos.push(q);guarda();travado=false;mostra()},190)}
+const c=$('carta');
+c.addEventListener('pointerdown',e=>{if(travado)return;x0=e.clientX;y0=e.clientY;dx=0;lado=false});
+c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;
+  if(!lado){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(e.clientY-y0))return;lado=true;c.setPointerCapture(e.pointerId)}
+  c.className='';c.style.transform=`translateX(${dx}px) rotate(${dx/25}deg)`;$('sSim').style.opacity=Math.max(0,Math.min(1,dx/90));$('sNao').style.opacity=Math.max(0,Math.min(1,-dx/90))});
+function solta(ok){if(x0===null)return;x0=null;if(ok&&lado&&Math.abs(dx)>90)return vota(dx>0?'s':'n');
+  c.className='solta';c.style.transform='';$('sSim').style.opacity=$('sNao').style.opacity=0}
+c.addEventListener('pointerup',()=>solta(true));c.addEventListener('pointercancel',()=>solta(false));
+$('bSim').onclick=()=>vota('s');$('bNao').onclick=()=>vota('n');
+$('voltar').onclick=()=>{if(!travado&&votos.length){votos.pop();guarda();mostra()}};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')vota('s');if(e.key==='ArrowLeft')vota('n')});
+$('copiar').onclick=async()=>{const t=$('saida');try{await navigator.clipboard.writeText(t.value)}catch(e){t.focus();t.select();document.execCommand('copy')}$('copiar').textContent='Copiado'};
+mostra();
+</script>
+</body>
+</html>

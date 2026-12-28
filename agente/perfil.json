@@ -1,0 +1,8 @@
+{
+  "habilidades": ["Python", "SQL", "Java", "Kotlin", "Spring", "Kafka", "PostgreSQL", "SQLite", "FastAPI", "React", "TypeScript", "Power BI", "Excel", "Docker", "Git", "CI/CD", "n8n", "MCP", "LLM", "ETL", "API REST"],
+  "aprendendo": ["AWS", "Terraform"],
+  "nivel": ["estágio", "estagiário", "júnior", "junior", "trainee", "jr"],
+  "fora": ["sênior", "senior", "sr", "pleno", "pl", "especialista", "coordenador", "gerente", "lead", "staff", "principal"],
+  "cidades": ["Serra", "Vitória", "Vila Velha", "Cariacica", "Viana", "São Paulo"],
+  "buscar_em": ["/ES", "Espírito Santo", "São Paulo/"]
+}

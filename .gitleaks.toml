@@ -1,0 +1,16 @@
+title = "JobQuery"
+
+[extend]
+useDefault = true
+
+# O padrão não pega senha escrita como valor reserva: ${ALGUM_SECRET:valor}
+[[rules]]
+id = "segredo-como-valor-padrao"
+description = "Segredo escrito como valor padrão de variável de ambiente"
+regex = '''\$\{[A-Z0-9_]*(?:SECRET|PASSWORD|TOKEN|KEY)[A-Z0-9_]*:-?([^}\s]{6,})\}'''
+secretGroup = 1
+
+  [[rules.allowlists]]
+  description = "senha do Postgres que só existe no contêiner local; segredo antigo do JWT, que a API não aceita mais"
+  regexTarget = "secret"
+  regexes = ['''^jobquery_local$''', '''^dev-only-segredo-local-troque-em-producao-0001$''']
