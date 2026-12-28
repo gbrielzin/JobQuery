@@ -19,3 +19,6 @@ jvm/**/.kotlin/
 .terraform/
 *.tfstate
 *.tfstate.*
+# valores pessoais (e-mail do alerta) e o zip gerado
+*.tfvars
+aws/terraform/build/

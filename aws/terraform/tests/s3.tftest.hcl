@@ -1,5 +1,28 @@
 # Roda com "terraform test". O mock_provider finge ser a AWS: sem conta, sem custo.
-mock_provider "aws" {}
+mock_provider "aws" {
+  mock_resource "aws_s3_bucket" {
+    defaults = { arn = "arn:aws:s3:::jobquery-bronze-teste" }
+  }
+  mock_resource "aws_sqs_queue" {
+    defaults = { arn = "arn:aws:sqs:sa-east-1:123456789012:fila", url = "https://sqs.sa-east-1.amazonaws.com/123456789012/fila" }
+  }
+  mock_resource "aws_iam_role" {
+    defaults = { arn = "arn:aws:iam::123456789012:role/teste" }
+  }
+  mock_resource "aws_lambda_function" {
+    defaults = { arn = "arn:aws:lambda:sa-east-1:123456789012:function:teste" }
+  }
+  mock_resource "aws_sns_topic" {
+    defaults = { arn = "arn:aws:sns:sa-east-1:123456789012:alerta" }
+  }
+  mock_resource "aws_cloudwatch_log_group" {
+    defaults = { arn = "arn:aws:logs:sa-east-1:123456789012:log-group:teste" }
+  }
+}
+
+variables {
+  email_alerta = "teste@example.com"
+}
 
 run "bucket_seguro_e_barato" {
   command = apply
