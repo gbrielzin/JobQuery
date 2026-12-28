@@ -122,6 +122,7 @@ resource "aws_iam_role_policy" "coletor" {
     Version = "2012-10-17"
     Statement = [
       { Effect = "Allow", Action = ["s3:PutObject"], Resource = "${aws_s3_bucket.bronze.arn}/bronze/*" },
+      { Effect = "Allow", Action = ["dynamodb:UpdateItem"], Resource = aws_dynamodb_table.vistas.arn },
       { Effect = "Allow", Action = ["sqs:ReceiveMessage", "sqs:DeleteMessage", "sqs:GetQueueAttributes"], Resource = aws_sqs_queue.buscas.arn },
       { Effect = "Allow", Action = ["logs:CreateLogStream", "logs:PutLogEvents"], Resource = "${aws_cloudwatch_log_group.coletor.arn}:*" },
     ]
@@ -140,8 +141,9 @@ resource "aws_lambda_function" "coletor" {
   source_code_hash = filebase64sha256(local.pacote)
   environment {
     variables = {
-      BUCKET      = aws_s3_bucket.bronze.id
-      MAX_PAGINAS = tostring(var.max_paginas)
+      BUCKET        = aws_s3_bucket.bronze.id
+      MAX_PAGINAS   = tostring(var.max_paginas)
+      TABELA_VISTAS = aws_dynamodb_table.vistas.name
     }
   }
   logging_config {

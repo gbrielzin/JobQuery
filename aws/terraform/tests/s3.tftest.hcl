@@ -6,6 +6,9 @@ mock_provider "aws" {
   mock_resource "aws_sqs_queue" {
     defaults = { arn = "arn:aws:sqs:sa-east-1:123456789012:fila", url = "https://sqs.sa-east-1.amazonaws.com/123456789012/fila" }
   }
+  mock_resource "aws_dynamodb_table" {
+    defaults = { arn = "arn:aws:dynamodb:sa-east-1:123456789012:table/teste" }
+  }
   mock_resource "aws_iam_role" {
     defaults = { arn = "arn:aws:iam::123456789012:role/teste" }
   }

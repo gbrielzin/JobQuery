@@ -6,6 +6,9 @@ mock_provider "aws" {
   mock_resource "aws_sqs_queue" {
     defaults = { arn = "arn:aws:sqs:sa-east-1:123456789012:fila", url = "https://sqs.sa-east-1.amazonaws.com/123456789012/fila" }
   }
+  mock_resource "aws_dynamodb_table" {
+    defaults = { arn = "arn:aws:dynamodb:sa-east-1:123456789012:table/teste" }
+  }
   mock_resource "aws_iam_role" {
     defaults = { arn = "arn:aws:iam::123456789012:role/teste" }
   }
@@ -51,8 +54,24 @@ run "permissao_minima" {
     error_message = "No S3, o coletor só pode gravar: nem ler, nem apagar."
   }
   assert {
+    condition     = toset([for a in flatten(jsondecode(aws_iam_role_policy.coletor.policy).Statement[*].Action) : a if startswith(a, "dynamodb:")]) == toset(["dynamodb:UpdateItem"])
+    error_message = "No DynamoDB, o coletor só pode marcar a vaga como vista."
+  }
+  assert {
     condition     = toset([for a in flatten(jsondecode(aws_iam_role_policy.agendador.policy).Statement[*].Action) : a if !startswith(a, "logs:")]) == toset(["sqs:SendMessage"])
     error_message = "O agendador só pode mandar mensagem para a fila."
+  }
+}
+
+run "memoria_nao_cresce_para_sempre" {
+  command = apply
+  assert {
+    condition     = one(aws_dynamodb_table.vistas.ttl).enabled && one(aws_dynamodb_table.vistas.ttl).attribute_name == "expira"
+    error_message = "Sem TTL a tabela guarda vaga antiga para sempre."
+  }
+  assert {
+    condition     = aws_dynamodb_table.vistas.billing_mode == "PAY_PER_REQUEST"
+    error_message = "Capacidade fixa cobra mesmo parada."
   }
 }
 

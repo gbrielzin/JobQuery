@@ -3,6 +3,7 @@
 Mesmas regras do coletor local: pausa de 2 s entre pedidos e parada depois de erros seguidos.
 Se der erro, a mensagem volta para a fila; depois de 3 tentativas vai para a DLQ.
 """
+import hashlib
 import json
 import os
 import re
@@ -13,6 +14,7 @@ from datetime import datetime, timezone
 
 PORTAL = "https://portal.gupy.io/job-search/term={termo}&state={estado}&page={pagina}"
 PAUSA_S = 2
+DIAS_GUARDADA = 180  # depois disso o DynamoDB apaga a marca sozinho (TTL)
 NEXT_DATA = re.compile(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', re.S)
 
 
@@ -49,10 +51,32 @@ def busca(termo, estado, max_paginas):
     return vagas
 
 
+def marca_vistas(tabela, vagas, agora):
+    """Diz quantas vagas são novas, mudadas ou iguais. A condição é conferida pelo próprio DynamoDB, então
+    dois coletores com a mesma vaga ao mesmo tempo contam uma vez só."""
+    conta = {"novas": 0, "mudadas": 0, "iguais": 0}
+    for v in vagas:
+        hash_ = hashlib.sha256((v.get("description") or "").encode("utf-8")).hexdigest()
+        try:
+            antes = tabela.update_item(
+                Key={"id": str(v["id"])},
+                UpdateExpression="SET #h = :h, vista_em = :a, expira = :e, primeira_vez = if_not_exists(primeira_vez, :a)",
+                ConditionExpression="attribute_not_exists(id) OR #h <> :h",
+                ExpressionAttributeNames={"#h": "hash"},
+                ExpressionAttributeValues={":h": hash_, ":a": agora.isoformat(),
+                                           ":e": int(agora.timestamp()) + DIAS_GUARDADA * 86400},
+                ReturnValues="ALL_OLD").get("Attributes")
+            conta["mudadas" if antes else "novas"] += 1
+        except tabela.meta.client.exceptions.ConditionalCheckFailedException:
+            conta["iguais"] += 1
+    return conta
+
+
 def handler(event, context):
     import boto3
 
     s3 = boto3.client("s3")
+    tabela = boto3.resource("dynamodb").Table(os.environ["TABELA_VISTAS"])
     dia = datetime.now(timezone.utc).date().isoformat()
     for registro in event["Records"]:  # BatchSize 1 no template: uma busca por invocação
         msg = json.loads(registro["body"])
@@ -60,5 +84,7 @@ def handler(event, context):
         s3.put_object(Bucket=os.environ["BUCKET"], Key=chave_s3(msg["estado"], msg["termo"], dia),
                       Body=json.dumps(vagas, ensure_ascii=False).encode("utf-8"),
                       ContentType="application/json")
-        print(json.dumps({"termo": msg["termo"], "estado": msg["estado"], "vagas": len(vagas)}, ensure_ascii=False))
+        # só marca depois de gravar no S3: se a gravação falhar, a nova tentativa ainda vê a vaga como nova
+        conta = marca_vistas(tabela, vagas, datetime.now(timezone.utc))
+        print(json.dumps({"termo": msg["termo"], "estado": msg["estado"], "vagas": len(vagas), **conta}, ensure_ascii=False))
     return {"ok": True}
