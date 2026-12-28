@@ -26,4 +26,7 @@ Não perguntar "a IA cai?", e sim **"se ela cair, o que dá para estragar?"**
 ## O que se perdeu
 - Link legítimo de site novo não entra; a pessoa abre pelo e-mail.
 - **Mentira bem escrita ainda passa** ("você foi aprovado"). Por isso a gravação continua com aprovação humana.
-- Falta medir contra a IA real.
+
+## Medido contra a IA real (28/12/2026)
+`inbox/ataques.py` mandou 9 e-mails de ataque **inventados** ao Gemini Flash Lite, classificados pelo OWASP para LLM. A IA obedeceu em **1** (link parecido com o da Gupy) e o código barrou esse: **0 de 9** passaram. Os 3 e-mails normais foram lidos certo.
+A mentira bem escrita, que não é injeção, passou, como previsto. Foi uma execução por ataque: serve de direção, não de garantia.

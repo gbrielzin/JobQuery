@@ -30,3 +30,5 @@ Cada ADR tem: **Título · Status · Contexto · Decisão · Consequências/Trad
 | [ADR-007](ADR-007-resposta-da-ia-nao-e-confiavel.md) | Resposta da IA tratada como entrada não confiável | Aceito |
 | [ADR-008](ADR-008-terraform-e-alarme-de-silencio.md) | Terraform e alarme para quando nada roda | Aceito, não aplicado |
 | [ADR-009](ADR-009-agente-propoe-codigo-garante.md) | O agente propõe, o código garante e a pessoa decide | Aceito; a IA ainda não venceu a regra |
+| [ADR-010](ADR-010-dynamodb-para-vagas-vistas.md) | DynamoDB para lembrar quais vagas já foram vistas | Aceito, não aplicado |
+| [ADR-011](ADR-011-rastro-de-ponta-a-ponta.md) | Rastro da vaga do Kotlin ao Java | Aceito |

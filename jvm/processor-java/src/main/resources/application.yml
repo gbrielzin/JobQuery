@@ -1,5 +1,6 @@
 server.port: 8081
 spring:
+  application.name: processador-java
   datasource:
     url: jdbc:postgresql://localhost:5433/jobquery
     username: jobquery
@@ -16,6 +17,12 @@ spring:
       type: batch
       concurrency: 3
 management:
+  # Rastreamento (traces): desligado por padrão; ver collector-kotlin/application.yml
+  tracing:
+    sampling.probability: 1.0
+    export.enabled: ${JOBQUERY_RASTREIO:false}
+  opentelemetry.tracing.export.otlp.endpoint: ${JOBQUERY_OTLP:http://localhost:4318/v1/traces}
+  otlp.metrics.export.enabled: false
   endpoints.web.exposure.include: health,metrics,prometheus
   metrics.distribution.percentiles.jobquery.eventos.latencia: 0.5,0.95
 jobquery.topico: vagas.eventos

@@ -9,6 +9,9 @@
 ---
 
 ## 2026-12-28
+- **Ataques contra a IA real:** 9 inventados, a IA obedeceu em 1 e o código barrou; 0 passaram. → ADR-007
+- **DynamoDB** diz o que é novo mesmo com 2 coletores juntos: 50 novas e 50 iguais, 0 em dobro (local). → ADR-010
+- **Rastro de ponta a ponta:** 20 de 20 vagas seguidas do Kotlin ao Java. Custo: 26 bibliotecas a mais. → ADR-011
 - **3ª fonte na tabela única: Gupy, +2.559 vagas** (69.363 → 71.922). Repetição medida antes: 1 em 1.308 por título e empresa, abaixo do corte de 5% do §6.1, então chave simples. → ADR-009
 - **Agente de vagas, com a especificação escrita antes.** 1ª lista real: 5 vagas, 0 serviam; faltava a regra de lugar e nível. Com ela, 5 de 5 no lugar e no nível. → ADR-009
 - **IA × regra simples: a IA perdeu por enquanto** (1, 2 e 1 propostas aceitas contra 5). Erro meu no exemplo da instrução e um 503 que derrubava o agente, os dois corrigidos. Falta um gabarito para concluir. → ADR-009

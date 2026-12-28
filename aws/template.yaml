@@ -88,6 +88,15 @@ Resources:
             ScheduleExpression: cron(0 6 * * ? *)
 
   # 🎓 Lambda consumindo SQS: no máximo 2 coletores ao mesmo tempo (educação com o portal).
+  # Memória de quais vagas já foram vistas (ADR-010).
+  VagasVistas:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      TimeToLiveSpecification: {AttributeName: expira, Enabled: true}
+
   ColetorFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -97,10 +106,15 @@ Resources:
         Variables:
           BUCKET: !Ref BronzeBucket
           MAX_PAGINAS: !Ref MaxPaginas
+          TABELA_VISTAS: !Ref VagasVistas
       # 🎓 IAM, menor privilégio: só grava neste bucket (o SAM adiciona sozinho a leitura da fila do evento).
       Policies:
         - S3WritePolicy:
             BucketName: !Ref BronzeBucket
+        - Statement:
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt VagasVistas.Arn
       Events:
         Fila:
           Type: SQS

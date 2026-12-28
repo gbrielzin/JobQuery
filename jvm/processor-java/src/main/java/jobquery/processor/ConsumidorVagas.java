@@ -18,15 +18,17 @@ import org.springframework.stereotype.Component;
 public class ConsumidorVagas {
     private final ObjectMapper mapper;
     private final PrataRepository repo;
+    private final Rastreio rastreio;
     private final Counter processados, descartados, gravados;
     private final Timer latencia;
     final LatenciaHistograma histograma = new LatenciaHistograma();
     final AtomicLong nProcessados = new AtomicLong(), nGravados = new AtomicLong(), nDescartados = new AtomicLong();
     final AtomicLong primeiroMs = new AtomicLong(0), ultimoMs = new AtomicLong(0);
 
-    public ConsumidorVagas(ObjectMapper mapper, PrataRepository repo, MeterRegistry registry) {
+    public ConsumidorVagas(ObjectMapper mapper, PrataRepository repo, Rastreio rastreio, MeterRegistry registry) {
         this.mapper = mapper;
         this.repo = repo;
+        this.rastreio = rastreio;
         this.processados = registry.counter("jobquery.eventos.processados");
         this.descartados = registry.counter("jobquery.eventos.descartados");
         this.gravados = registry.counter("jobquery.eventos.gravados");
@@ -35,6 +37,17 @@ public class ConsumidorVagas {
 
     @KafkaListener(topics = "${jobquery.topico}")
     public void consome(List<ConsumerRecord<String, String>> lote) {
+        var trechos = rastreio.abre(lote);
+        try {
+            processa(lote);
+            rastreio.fecha(trechos, null);
+        } catch (RuntimeException e) {
+            rastreio.fecha(trechos, e);
+            throw e;
+        }
+    }
+
+    private void processa(List<ConsumerRecord<String, String>> lote) {
         List<Evento> eventos = new ArrayList<>(lote.size());
         for (ConsumerRecord<String, String> r : lote) eventos.add(parse(r.value()));
         List<PrataVaga> unicos = new ArrayList<>();
