@@ -29,4 +29,4 @@ Cada ADR tem: **Título · Status · Contexto · Decisão · Consequências/Trad
 | [ADR-006](ADR-006-checagem-de-seguranca-no-ci.md) | Checagem de segurança no CI e Spring Boot 4.2.1 | Aceito |
 | [ADR-007](ADR-007-resposta-da-ia-nao-e-confiavel.md) | Resposta da IA tratada como entrada não confiável | Aceito |
 | [ADR-008](ADR-008-terraform-e-alarme-de-silencio.md) | Terraform e alarme para quando nada roda | Aceito, não aplicado |
-| [ADR-009](ADR-009-agente-propoe-codigo-garante.md) | O agente propõe, o código garante e a pessoa decide | Aceito, sem IA real ainda |
+| [ADR-009](ADR-009-agente-propoe-codigo-garante.md) | O agente propõe, o código garante e a pessoa decide | Aceito; a IA ainda não venceu a regra |

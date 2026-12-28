@@ -23,8 +23,9 @@ O servidor MCP já responde perguntas sobre 69 mil vagas, mas alguém precisa fa
 | R7 | Cada passo fica registrado | investigar depois |
 | R8 | Proposta nasce como `aguardando`; só a pessoa muda | escalonamento de privilégio |
 | R9 | Só propõe vaga no lugar e no nível do perfil, sem repetir título e empresa | a 1ª rodada real trouxe 5 vagas e nenhuma servia |
+| R10 | Só propõe vaga publicada nos últimos 120 dias | a 1ª rodada com IA trouxe uma vaga de 2023 |
 
-R1 a R4, R6, R8 e R9 são garantidas pelo código, não pela instrução dada à IA.
+R1 a R4, R6 e R8 a R10 são garantidas pelo código, não pela instrução dada à IA.
 
 ## Como saber se é bom
 Comparar a IA com uma **regra simples** (buscar cada habilidade e somar as que batem). Se a IA não ganhar da regra em um gabarito de vagas julgadas pela pessoa, fica a regra.

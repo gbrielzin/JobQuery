@@ -7,11 +7,13 @@ A resposta dele é tratada como entrada não confiável: quem garante as regras 
 """
 import re
 import unicodedata
+from datetime import date, timedelta
 
 FERRAMENTAS = {"amostra": {"termo", "area", "modalidade", "limit", "local"}, "detalhar": {"id", "source"}}
 MAX_PASSOS = 8
 MAX_VAGAS = 5
 MAX_MOTIVO = 200
+MAX_DIAS = 120
 PESSOAL = re.compile(r"[\w.+-]+@[\w-]+\.\w+|\d{3}\.?\d{3}\.?\d{3}-?\d{2}|\(?\d{2}\)?\s?9?\d{4}-?\d{4}")
 
 
@@ -29,12 +31,15 @@ def cita(texto, termo):
 
 
 def serve(vaga, perfil):
-    """R9: lugar e nível. Devolve o motivo da recusa, ou None se a vaga serve."""
+    """R9 e R10: lugar, nível e idade da vaga. Devolve o motivo da recusa, ou None se a vaga serve."""
     titulo, local = str(vaga.get("titulo") or ""), simples(vaga.get("local") or "")
     if cita(titulo, "pcd") and "exclusiv" in simples(titulo):
         return "vaga exclusiva para PCD"
     if any(cita(titulo, n) for n in perfil.get("fora", [])):
         return "nível acima do perfil"
+    publicada = str(vaga.get("publicado_em") or "")
+    if publicada and publicada < (date.today() - timedelta(days=MAX_DIAS)).isoformat():
+        return "publicada há muito tempo"
     if "cidades" not in perfil or any(local.split("/")[0].strip() == simples(c) for c in perfil["cidades"]):
         return None
     # a Himalayas é internacional: remoto só serve se aceitar o Brasil

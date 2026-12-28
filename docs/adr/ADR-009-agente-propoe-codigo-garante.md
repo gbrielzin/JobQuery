@@ -21,6 +21,8 @@ O servidor MCP respondia perguntas, mas ninguém juntava "o que existe" com "o q
 
 ## O que deu errado no caminho
 - Os testes passavam, mas a primeira execução real quebrou: o servidor não declarava o formato da resposta. Virou teste.
+- A IA copiou ao pé da letra o exemplo da instrução (remoto **e** São Paulo juntos) e quase não achou nada. O exemplo foi trocado, e vaga com mais de 120 dias passou a ser recusada (R10).
+- Um "serviço ocupado" (503) do Gemini derrubava o agente. Agora ele tenta mais 3 vezes e, se não der, usa a regra simples.
 - A primeira lista real trouxe 5 vagas e **nenhuma servia** (exclusiva PCD, Ucrânia, Bagé e uma repetida em Fortaleza). Virou a regra R9.
 
 ## Resultado
@@ -29,10 +31,18 @@ O servidor MCP respondia perguntas, mas ninguém juntava "o que existe" com "o q
 - Contexto para a IA: 297.398 → 71.668 caracteres (−76%) em 150 resultados de busca, mandando só os trechos em volta das habilidades.
 
 ## O que se perdeu
-- **Ainda não rodou com IA real**, só com a regra simples e com modelos falsos nos testes.
+- **A IA ainda não venceu a regra simples** (Gemini Flash Lite, 28/12/2026). Uma rodada com a 1ª instrução e duas com a corrigida:
+
+| Quem | Propostas aceitas | Recusadas pelo código |
+|---|---|---|
+| Regra simples | 5 | 0 |
+| IA, 1ª instrução | 1, publicada em 2023 | 0 |
+| IA, instrução corrigida | 2 e 1 | 2 e 2 |
+
+  A IA achou uma vaga remota que a regra não achou. São 3 rodadas, sem gabarito: serve de direção, não de conclusão. Por ora fica a regra.
 - Citar a palavra na vaga basta para "bater", mesmo que ela não seja requisito.
 - A base é uma foto: a vaga pode já ter fechado.
 
 ## Se escalar / se der erro (plano)
 - Mais usuários: limite por pessoa e cache das buscas.
-- Se a IA cair ou responder fora do formato, o passo é recusado e registrado; a regra simples continua disponível.
+- Resposta fora do formato: o passo é recusado e registrado. IA fora do ar: já troca para a regra simples.

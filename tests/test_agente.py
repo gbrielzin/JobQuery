@@ -121,3 +121,33 @@ def test_r9_repetida_entra_uma_vez():
     p, reg, _ = roda(BUSCA, {"acao": "propor", "vagas": [{"id": i, "source": "gupy", "bate": []} for i in ("1", "3")]},
                      vagas=(BOA, {**BOA, "id": "3"}))
     assert len(p) == 1 and reg[-1]["recusas"] == ["repetida"]
+
+
+def test_r10_vaga_antiga():
+    assert agente.serve({"titulo": "Dev Jr", "publicado_em": "2023-04-18"}, PERFIL) == "publicada há muito tempo"
+
+
+@pytest.mark.parametrize("falhas,ok", [(2, True), (9, False)])
+def test_ia_ocupada_tenta_de_novo_e_depois_desiste(monkeypatch, falhas, ok):
+    """Em 28/12/2026 um 503 do Gemini derrubou o agente."""
+    import io
+    import json
+    import urllib.error
+    chamadas = []
+
+    def abre(pedido, timeout):
+        chamadas.append(1)
+        if len(chamadas) <= falhas:
+            raise urllib.error.HTTPError("u", 503, "ocupado", {}, None)
+        texto = json.dumps({"acao": "propor", "vagas": []})
+        return io.BytesIO(json.dumps({"candidates": [{"content": {"parts": [{"text": texto}]}}]}).encode())
+    monkeypatch.setenv("GEMINI_API_KEY", "teste")
+    monkeypatch.setattr(modelos.time, "sleep", lambda s: None)
+    monkeypatch.setattr(modelos.urllib.request, "urlopen", abre)
+    ctx = {"objetivo": "x", "perfil": PERFIL, "restam": 1, "historico": []}
+    if ok:
+        assert modelos.gemini(ctx)["acao"] == "propor"
+    else:
+        with pytest.raises(OSError):
+            modelos.gemini(ctx)
+        assert len(chamadas) == len(modelos.ESPERAS) + 1

@@ -62,13 +62,21 @@ if __name__ == "__main__":
         sys.exit()
     ia = "--ia" in args
     objetivo = next((a for a in args if a != "--ia"), "vaga de entrada em dados ou backend")
-    novas, registro = asyncio.run(procurar(objetivo, modelos.gemini if ia else modelos.regra))
+    usado = "ia" if ia else "regra"
+    try:
+        novas, registro = asyncio.run(procurar(objetivo, modelos.gemini if ia else modelos.regra))
+    except* OSError as erro:
+        if not ia:
+            raise
+        print(f"IA indisponível ({erro.exceptions[0]!r:.80}); usando a regra simples")
+        usado = "regra (IA indisponível)"
+        novas, registro = asyncio.run(procurar(objetivo, modelos.regra))
     for p in novas:  # não apaga decisão já tomada
         propostas.setdefault(f"{p['source']}:{p['id']}", p)
         print(f"- {p['titulo']} | {p['empresa']} | {p['local'] or p['modalidade']} | {p['publicado_em']}\n"
               f"  bate: {', '.join(p['bate'])} | falta: {', '.join(p['falta']) or '-'} | id {p['id']}")
     salvar(propostas)
     with open(DADOS / "registro.jsonl", "a", encoding="utf-8") as f:
-        f.write(json.dumps({"quando": datetime.now().isoformat(timespec="seconds"), "modelo": "ia" if ia else "regra",
+        f.write(json.dumps({"quando": datetime.now().isoformat(timespec="seconds"), "modelo": usado,
                             "objetivo": objetivo, "passos": registro}, ensure_ascii=False) + "\n")
     print(f"{len(registro)} passos, {len(novas)} propostas")

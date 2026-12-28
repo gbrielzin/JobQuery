@@ -10,7 +10,8 @@
 
 ## 2026-12-28
 - **3ª fonte na tabela única: Gupy, +2.559 vagas** (69.363 → 71.922). Repetição medida antes: 1 em 1.308 por título e empresa, abaixo do corte de 5% do §6.1, então chave simples. → ADR-009
-- **Agente de vagas, com a especificação escrita antes.** 1ª lista real: 5 vagas, 0 serviam; faltava a regra de lugar e nível. Com ela, 5 de 5 no lugar e no nível. Falta rodar com IA. → ADR-009
+- **Agente de vagas, com a especificação escrita antes.** 1ª lista real: 5 vagas, 0 serviam; faltava a regra de lugar e nível. Com ela, 5 de 5 no lugar e no nível. → ADR-009
+- **IA × regra simples: a IA perdeu por enquanto** (1, 2 e 1 propostas aceitas contra 5). Erro meu no exemplo da instrução e um 503 que derrubava o agente, os dois corrigidos. Falta um gabarito para concluir. → ADR-009
 - **Bibliotecas: 111 falhas conhecidas → 0** (57 graves → 0). Troca: Spring Boot 3.5.6 → 4.2.1. Custo: vazão mediana −19% em 6 × 100 mil eventos, causa não isolada. → ADR-006
 - **Dois erros que nenhum teste via:** chave do JWT com valor padrão no código, que o gitleaks padrão deixou passar, e `/actuator/prometheus` prometido no README, mas dando 404. → ADR-006
 - **Prompt injection reproduzido e corrigido** no leitor de e-mails: a resposta da IA podia trocar o identificador. 0 de 158 e-mails reais barrados por engano. → ADR-007
