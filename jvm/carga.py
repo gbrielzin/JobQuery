@@ -11,7 +11,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 CSV = AQUI / "resultados_carga.csv"
-API = "http://localhost:8081"
+API = os.environ.get("JOBQUERY_API_URL", "http://localhost:8081")
 JAR = AQUI / "collector-kotlin" / "build" / "libs" / "collector-kotlin.jar"
 
 
@@ -116,7 +116,7 @@ def jvm(n):
     ram_min = trava.fim()
     gravadas = r["linhas_sinteticas_na_prata"] - antes
     unicos = int(info["unicos"])
-    grava_csv(dict(data=datetime.now().isoformat(timespec="seconds"), rotulo="teste de carga sintético", escala=n,
+    grava_csv(dict(data=datetime.now().isoformat(timespec="seconds"), rotulo=os.environ.get("JOBQUERY_ROTULO", "teste de carga sintético"), escala=n,
                    stack="Kotlin+Kafka+Java+Postgres", eventos_s=r["eventos_por_segundo"], p50_ms=r["latencia_p50_ms"],
                    p95_ms=r["latencia_p95_ms"], tempo_total_s=round(total, 1), duplicados_entrada=info["duplicados_enviados"],
                    linhas_unicas_esperadas=unicos, linhas_gravadas=gravadas, duplicados_gravados=gravadas - unicos,

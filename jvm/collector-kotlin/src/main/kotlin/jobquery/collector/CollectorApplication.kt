@@ -1,7 +1,7 @@
 package jobquery.collector
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.CommandLineRunner
 import org.springframework.boot.autoconfigure.SpringBootApplication
@@ -55,7 +55,7 @@ class Ingestao(
     fun publica(v: VagaBruta, sintetica: Boolean) {
         val evento = mapper.createObjectNode().put("id", v.id).put("hash", v.hash)
             .put("emitidoEm", System.currentTimeMillis()).put("sintetica", sintetica)
-        evento.set<ObjectNode>("payload", v.payload)
+        evento.set("payload", v.payload)
         kafka.send(topico, v.id.toString(), mapper.writeValueAsString(evento))
     }
 
@@ -89,7 +89,7 @@ class Runner(
             c.createStatement().executeQuery("SELECT json FROM vagas").use { rs ->
                 generateSequence { if (rs.next()) rs.getString(1) else null }.map {
                     val p = mapper.readTree(it) as ObjectNode
-                    VagaBruta(p.path("id").asLong(), p, Hashing.daVaga(p))
+                    VagaBruta(p.path("id").asLong(0), p, Hashing.daVaga(p))
                 }.toList()
             }
         }
@@ -116,7 +116,7 @@ class Runner(
                 if (resp.statusCode() != 200) error("HTTP ${resp.statusCode()}")
                 val p = NextDataParser.parse(resp.body(), mapper)
                 disjuntor.sucesso()
-                coletadas += p.vagas.map { VagaBruta(it.path("id").asLong(), it, Hashing.daVaga(it)) }
+                coletadas += p.vagas.map { VagaBruta(it.path("id").asLong(0), it, Hashing.daVaga(it)) }
                 println("LIVE termo=$termo pagina=$pagina vagas=${p.vagas.size} total=${p.total}")
                 Thread.sleep(pausaMs)
                 if (p.vagas.size < 12 || pagina * 12 >= minOf(p.total, 100)) continue@loop

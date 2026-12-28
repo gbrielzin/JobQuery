@@ -1,6 +1,6 @@
 package jobquery.processor;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import java.time.OffsetDateTime;
 
 /** A vaga limpa (camada prata): só os campos que a análise usa. */
@@ -16,8 +16,8 @@ public record PrataVaga(long id, String hash, String titulo, String empresa, Str
     }
 
     private static String texto(JsonNode p, String campo) {
-        JsonNode n = p.path(campo);
-        return n.isMissingNode() || n.isNull() || n.asText().isBlank() ? null : n.asText().trim();
+        String s = p.path(campo).asString("").trim();
+        return s.isEmpty() ? null : s;
     }
 
     /** "vacancy_type_effective" → "effective" (efetivo), "vacancy_type_talent_pool" → "talent_pool". */

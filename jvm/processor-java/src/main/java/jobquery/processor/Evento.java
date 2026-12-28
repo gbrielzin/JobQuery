@@ -1,6 +1,6 @@
 package jobquery.processor;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 
 /** O que chega pelo Kafka: a vaga crua + a impressão digital da descrição. */
 public record Evento(long id, String hash, long emitidoEm, boolean sintetica, JsonNode payload) {

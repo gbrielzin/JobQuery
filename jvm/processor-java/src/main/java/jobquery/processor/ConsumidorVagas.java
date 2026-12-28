@@ -1,7 +1,7 @@
 package jobquery.processor;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
@@ -34,7 +34,7 @@ public class ConsumidorVagas {
     }
 
     @KafkaListener(topics = "${jobquery.topico}")
-    public void consome(List<ConsumerRecord<String, String>> lote) throws Exception {
+    public void consome(List<ConsumerRecord<String, String>> lote) {
         List<Evento> eventos = new ArrayList<>(lote.size());
         for (ConsumerRecord<String, String> r : lote) eventos.add(parse(r.value()));
         List<PrataVaga> unicos = new ArrayList<>();
@@ -57,9 +57,9 @@ public class ConsumidorVagas {
         nDescartados.addAndGet(eventos.size() - n);
     }
 
-    Evento parse(String json) throws Exception {
+    Evento parse(String json) {
         JsonNode n = mapper.readTree(json);
-        return new Evento(n.path("id").asLong(), n.path("hash").asText(), n.path("emitidoEm").asLong(),
+        return new Evento(n.path("id").asLong(0), n.path("hash").asString(""), n.path("emitidoEm").asLong(0),
                 n.path("sintetica").asBoolean(false), n.path("payload"));
     }
 
